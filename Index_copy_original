@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arendal SK Utstyr</title>
+<link rel="icon" type="image/png" href="ASK_gold_triangel_uten_bakgrunn.png">
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+:root {
+    --bg-main: #121212;
+    --bg-sidebar: #181818;
+    --bg-card: #1e1e1e;
+    --bg-input: #282828;
+    --bg-hover: #252525;
+    --border-color: #2f2f2f;
+    --text-primary: #f3f4f6;
+    --text-secondary: #9ca3af;
+    --accent: #e5b887;
+    --accent-dark: #c99b68;
+    --accent-text: #141414;
+    --green-bg: rgba(16, 185, 129, 0.15);
+    --green-text: #34d399;
+    --amber-bg: rgba(245, 158, 11, 0.15);
+    --amber-text: #fbbf24;
+    --danger: #ef4444;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Innloggingsskjerm */
+.login-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 390px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 28px;
+}
+
+.login-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.login-header h1 {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.login-header p {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.login-error {
+    background-color: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    color: #fca5a5;
+    font-size: 13px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    display: none;
+}
+
+.login-error.visible {
+    display: block;
+}
+
+/* Hovedapp (skjult til man er logget inn) */
+#appShell {
+    display: none;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+#appShell.authenticated {
+    display: flex;
+}
+
+/* Topbar */
+header {
+    height: 64px;
+    background-color: var(--bg-sidebar);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 24px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.ask-logo {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.brand h1 {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    white-space: nowrap;
+}
+
+.search-box {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+}
+
+.search-box i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+    width: 16px;
+    height: 16px;
+}
+
+.search-box input {
+    width: 100%;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 9px 14px 9px 40px;
+    color: var(--text-primary);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.search-box input:focus {
+    border-color: var(--accent);
+}
+
+.header-status {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    flex-shrink: 0;
+}
+
+.live-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.live-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--green-text);
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 8px var(--green-text);
+}
+
+.user-email {
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--text-primary);
+    font-size: 12px;
+}
+
+/* Mobil-menyrad (skjult på desktop) */
+.mobile-nav {
+    display: none;
+    background-color: var(--bg-sidebar);
+    border-bottom: 1px solid var(--border-color);
+    padding: 8px 14px;
+    gap: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.mobile-nav::-webkit-scrollbar {
+    display: none;
+}
+
+.mobile-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.mobile-chip.active {
+    background-color: var(--accent);
+    color: var(--accent-text);
+    border-color: var(--accent);
+    font-weight: 600;
+}
+
+.mobile-chip i {
+    width: 14px;
+    height: 14px;
+}
+
+/* Layout */
+.layout {
+    display: flex;
+    flex: 1;
+}
+
+aside {
+    width: 230px;
+    background-color: var(--bg-sidebar);
+    border-right: 1px solid var(--border-color);
+    padding: 20px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: 8px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    width: 100%;
+    text-align: left;
+    transition: all 0.15s;
+}
+
+.nav-item:hover {
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.nav-item.active {
+    background-color: var(--accent);
+    color: var(--accent-text);
+    font-weight: 600;
+}
+
+.nav-item i {
+    width: 18px;
+    height: 18px;
+}
+
+/* Main Content */
+main {
+    flex: 1;
+    padding: 28px;
+    overflow-x: auto;
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.toolbar-left h2 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.pill {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pill-green {
+    background: var(--green-bg);
+    color: var(--green-text);
+}
+
+.pill-amber {
+    background: var(--amber-bg);
+    color: var(--amber-text);
+}
+
+.toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+    transition: all 0.15s;
+}
+
+.btn:hover {
+    background-color: var(--bg-hover);
+}
+
+.btn-sm {
+    padding: 6px 10px;
+    font-size: 12px;
+}
+
+.btn-primary {
+    background-color: var(--accent);
+    color: var(--accent-text);
+    border-color: var(--accent);
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-dark);
+}
+
+.btn i {
+    width: 15px;
+    height: 15px;
+}
+
+/* Table Card */
+.table-container {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+}
+
+th {
+    padding: 14px 14px;
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    border-bottom: 1px solid var(--border-color);
+    background-color: #191919;
+    white-space: nowrap;
+}
+
+td {
+    padding: 13px 14px;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background-color: var(--bg-hover);
+}
+
+.badge {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.badge-available {
+    background-color: var(--green-bg);
+    color: var(--green-text);
+}
+
+.badge-lent {
+    background-color: var(--amber-bg);
+    color: var(--amber-text);
+}
+
+.actions-cell {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.icon-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    padding: 6px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+}
+
+.icon-btn:hover {
+    background-color: var(--bg-input);
+    color: var(--text-primary);
+}
+
+.icon-btn.delete:hover {
+    color: var(--danger);
+    background-color: rgba(239, 68, 68, 0.15);
+}
+
+.icon-btn i {
+    width: 16px;
+    height: 16px;
+}
+
+/* Slide-over Edit / Add Drawer */
+.drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    display: none;
+    justify-content: flex-end;
+    z-index: 50;
+}
+
+.drawer-backdrop.open {
+    display: flex;
+}
+
+.drawer {
+    width: 100%;
+    max-width: 410px;
+    background-color: var(--bg-card);
+    border-left: 1px solid var(--border-color);
+    height: 100%;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.drawer-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 22px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.drawer-header h3 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.drawer-header p {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: var(--text-primary);
+    font-size: 14px;
+    outline: none;
+}
+
+.form-group input:focus, .form-group select:focus {
+    border-color: var(--accent);
+}
+
+.drawer-footer {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    gap: 10px;
+}
+
+.drawer-footer .btn {
+    flex: 1;
+    justify-content: center;
+}
+
+/* Stats view */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.stat-card span {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 26px;
+    margin-top: 6px;
+    color: var(--text-primary);
+}
+
+@media (max-width: 768px) {
+    aside {
+        display: none;
+    }
+    .mobile-nav {
+        display: flex;
+    }
+    header {
+        height: auto;
+        flex-wrap: wrap;
+        padding: 12px 14px;
+    }
+    .ask-logo {
+        height: 30px;
+    }
+    .brand h1 {
+        font-size: 16px;
+    }
+    .user-email {
+        display: none;
+    }
+    .search-box {
+        order: 3;
+        max-width: 100%;
+        margin-top: 4px;
+    }
+    main {
+        padding: 16px 14px;
+    }
+    .stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+    .stat-card {
+        padding: 12px;
+    }
+    .stat-card strong {
+        font-size: 20px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- Innloggingsskjerm -->
+<div class="login-screen" id="loginScreen">
+    <form class="login-card" id="loginForm" onsubmit="loginUser(event)">
+        <div class="login-header">
+            <img src="ASK_gold_triangel_uten_bakgrunn.png" alt="Arendal SK logo" class="ask-logo" style="height: 48px;">
+            <h1>Arendal SK Utstyr</h1>
+            <p>Logg inn med klubbkonto for å se og administrere utstyr</p>
+        </div>
+
+        <div class="login-error" id="loginError"></div>
+
+        <div class="form-group">
+            <label for="loginEmail">E-postadresse</label>
+            <input type="email" id="loginEmail" placeholder="navn@arendalsk.no" required autocomplete="email">
+        </div>
+
+        <div class="form-group">
+            <label for="loginPassword">Passord</label>
+            <input type="password" id="loginPassword" placeholder="Skriv inn passord" required autocomplete="current-password">
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="loginBtn" style="width: 100%; justify-content: center; padding: 11px;">
+            <i data-lucide="log-in"></i> Logg inn
+        </button>
+    </form>
+</div>
+
+<!-- Hovedapplikasjon -->
+<div id="appShell">
+    <header>
+        <div class="brand">
+            <img src="ASK_gold_triangel_uten_bakgrunn.png" alt="Arendal SK logo" class="ask-logo">
+            <h1>Arendal SK Utstyr</h1>
+        </div>
+
+        <div class="search-box">
+            <i data-lucide="search"></i>
+            <input type="text" id="searchInput" placeholder="Søk etter utstyr, låntaker, størrelse eller serienummer..." oninput="renderTable()">
+        </div>
+
+        <div class="header-status">
+            <span class="live-indicator">
+                <span class="live-dot"></span>
+                <span>Tilkoblet</span>
+            </span>
+            <span class="user-email" id="userEmailLabel"></span>
+            <button class="btn btn-sm" onclick="logoutUser()">
+                <i data-lucide="log-out"></i> Logg ut
+            </button>
+        </div>
+    </header>
+
+    <!-- Synlig filter-meny på mobil -->
+    <div class="mobile-nav" id="mobileNav">
+        <button class="mobile-chip active" data-filter="alle" onclick="setFilter('alle', this)">
+            <i data-lucide="list"></i> Alle
+        </button>
+        <button class="mobile-chip" data-filter="Utlånt" onclick="setFilter('Utlånt', this)">
+            <i data-lucide="arrow-left-right"></i> Utlånt
+        </button>
+        <button class="mobile-chip" data-filter="Tilgjengelig" onclick="setFilter('Tilgjengelig', this)">
+            <i data-lucide="check-circle"></i> Ledig
+        </button>
+        <button class="mobile-chip" data-filter="Klappskøyter" onclick="setFilter('Klappskøyter', this)">
+            <i data-lucide="footprints"></i> Klappskøyter
+        </button>
+        <button class="mobile-chip" data-filter="Rulleskøyter" onclick="setFilter('Rulleskøyter', this)">
+            <i data-lucide="disc"></i> Rulleskøyter
+        </button>
+        <button class="mobile-chip" data-filter="MyLaps brikke" onclick="setFilter('MyLaps brikke', this)">
+            <i data-lucide="cpu"></i> MyLaps brikke
+        </button>
+        <button class="mobile-chip" data-filter="Annet utstyr" onclick="setFilter('Annet utstyr', this)">
+            <i data-lucide="package"></i> Annet utstyr
+        </button>
+    </div>
+
+    <div class="layout">
+        <aside id="desktopNav">
+            <button class="nav-item active" data-filter="alle" onclick="setFilter('alle', this)">
+                <i data-lucide="list"></i> Alle utstyr
+            </button>
+            <button class="nav-item" data-filter="Utlånt" onclick="setFilter('Utlånt', this)">
+                <i data-lucide="arrow-left-right"></i> Utlånt nå
+            </button>
+            <button class="nav-item" data-filter="Tilgjengelig" onclick="setFilter('Tilgjengelig', this)">
+                <i data-lucide="check-circle"></i> Tilgjengelig
+            </button>
+            <button class="nav-item" data-filter="Klappskøyter" onclick="setFilter('Klappskøyter', this)">
+                <i data-lucide="footprints"></i> Klappskøyter
+            </button>
+            <button class="nav-item" data-filter="Rulleskøyter" onclick="setFilter('Rulleskøyter', this)">
+                <i data-lucide="disc"></i> Rulleskøyter
+            </button>
+            <button class="nav-item" data-filter="MyLaps brikke" onclick="setFilter('MyLaps brikke', this)">
+                <i data-lucide="cpu"></i> MyLaps brikke
+            </button>
+            <button class="nav-item" data-filter="Annet utstyr" onclick="setFilter('Annet utstyr', this)">
+                <i data-lucide="package"></i> Annet utstyr
+            </button>
+        </aside>
+
+        <main>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>Totalt utstyr</span>
+                    <strong id="statTotal">0</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Tilgjengelig</span>
+                    <strong id="statAvailable" style="color: var(--green-text);">0</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Utlånt nå</span>
+                    <strong id="statLent" style="color: var(--amber-text);">0</strong>
+                </div>
+            </div>
+
+            <div class="toolbar">
+                <div class="toolbar-left">
+                    <h2 id="viewTitle">Utstyrsoversikt – Alle</h2>
+                    <span class="pill pill-green" id="pillAvailable">0 Ledig</span>
+                    <span class="pill pill-amber" id="pillLent">0 Utlånt</span>
+                </div>
+
+                <div class="toolbar-actions">
+                    <button class="btn btn-primary" onclick="openDrawer()">
+                        <i data-lucide="plus"></i> Nytt utstyr
+                    </button>
+                    <button class="btn" onclick="exportCSV()">
+                        <i data-lucide="download"></i> Eksporter
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Utstyr</th>
+                            <th>Kategori</th>
+                            <th>Størrelse</th>
+                            <th>Serienummer</th>
+                            <th>Status</th>
+                            <th>Lånt til</th>
+                            <th>Utlånsdato</th>
+                            <th>Returdato</th>
+                            <th>Handlinger</th>
+                        </tr>
+                    </thead>
+                    <tbody id="liste">
+                        <tr><td colspan="10" style="text-align:center; color: var(--text-secondary); padding: 30px;">Laster utstyr fra Firebase...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Sidepanel for Legg til / Rediger -->
+    <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawerOnBackdrop(event)">
+        <div class="drawer">
+            <div class="drawer-header">
+                <div>
+                    <h3 id="drawerTitle">Rediger utstyr</h3>
+                    <p id="drawerSub">Oppdater informasjon og lagre i databasen</p>
+                </div>
+                <button class="icon-btn" onclick="closeDrawer()">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <input type="hidden" id="editDocId">
+
+            <div class="form-group">
+                <label for="fUtstyr">Utstyrsnavn *</label>
+                <input type="text" id="fUtstyr" placeholder="F.eks. Klappskøyte 04 eller Brikke 12">
+            </div>
+
+            <div class="form-group">
+                <label for="fKategori">Kategori</label>
+                <select id="fKategori" onchange="toggleSizeHint()">
+                    <option value="Klappskøyter">Klappskøyter</option>
+                    <option value="Rulleskøyter">Rulleskøyter</option>
+                    <option value="MyLaps brikke">MyLaps brikke</option>
+                    <option value="Annet utstyr">Annet utstyr</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="sizeGroup">
+                <label for="fStorrelse" id="sizeLabel">Størrelse (klappskøyter)</label>
+                <input type="text" id="fStorrelse" placeholder="F.eks. 38, 41, 42.5">
+            </div>
+
+            <div class="form-group">
+                <label for="fSerienummer">Serienummer / Brikke-ID</label>
+                <input type="text" id="fSerienummer" placeholder="F.eks. 4336">
+            </div>
+
+            <div class="form-group">
+                <label for="fStatus">Status</label>
+                <select id="fStatus" onchange="toggleLoanFields()">
+                    <option value="Tilgjengelig">Tilgjengelig</option>
+                    <option value="Utlånt">Utlånt</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="fLantTil">Lånt til (Navn)</label>
+                <input type="text" id="fLantTil" placeholder="Navn på utøver/låntaker">
+            </div>
+
+            <div class="form-group">
+                <label for="fUtlansdato">Utlånsdato</label>
+                <input type="date" id="fUtlansdato">
+            </div>
+
+            <div class="form-group">
+                <label for="fReturdato">Returdato</label>
+                <input type="date" id="fReturdato">
+            </div>
+
+            <div class="drawer-footer">
+                <button class="btn btn-primary" onclick="saveItem()">Lagre endringer</button>
+                <button class="btn" onclick="closeDrawer()">Avbryt</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+import {
+    getAuth,
+    onAuthStateChanged,
+    signInWithEmailAndPassword,
+    signOut
+} from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+import {
+    getFirestore,
+    collection,
+    addDoc,
+    updateDoc,
+    deleteDoc,
+    doc,
+    onSnapshot
+} from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+// Dine eksakte Firebase-innstillinger
+const firebaseConfig = {
+    apiKey: "AIzaSyDt-HLdW7YtCVzuZ7eWtSPYsVnhCvCU_84",
+    authDomain: "arendal-sk-utstyr-1dcba.firebaseapp.com",
+    projectId: "arendal-sk-utstyr-1dcba"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const utstyrRef = collection(db, "utstyr");
+
+const gyldigeKategorier = ["Klappskøyter", "Rulleskøyter", "MyLaps brikke", "Annet utstyr"];
+
+let allItems = [];
+let currentFilter = 'alle';
+let unsubscribeItems = null;
+
+// Logg inn bruker
+window.loginUser = async function(event) {
+    event.preventDefault();
+    const email = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPassword').value;
+    const errorEl = document.getElementById('loginError');
+    const loginBtn = document.getElementById('loginBtn');
+
+    errorEl.classList.remove('visible');
+    errorEl.textContent = "";
+    loginBtn.disabled = true;
+
+    try {
+        await signInWithEmailAndPassword(auth, email, password);
+        document.getElementById('loginForm').reset();
+    } catch (error) {
+        console.error("Innloggingsfeil:", error);
+        errorEl.textContent = "Feil e-postadresse eller passord. Prøv igjen.";
+        errorEl.classList.add('visible');
+    } finally {
+        loginBtn.disabled = false;
+        lucide.createIcons();
+    }
+};
+
+// Logg ut bruker
+window.logoutUser = async function() {
+    try {
+        await signOut(auth);
+    } catch (error) {
+        console.error("Utloggingsfeil:", error);
+    }
+};
+
+// Overvåk innloggingsstatus
+onAuthStateChanged(auth, (user) => {
+    const loginScreen = document.getElementById('loginScreen');
+    const appShell = document.getElementById('appShell');
+    const userEmailLabel = document.getElementById('userEmailLabel');
+
+    if (unsubscribeItems) {
+        unsubscribeItems();
+        unsubscribeItems = null;
+    }
+
+    if (user) {
+        loginScreen.style.display = 'none';
+        appShell.classList.add('authenticated');
+        userEmailLabel.textContent = user.email || "";
+        startRealtimeListener();
+    } else {
+        allItems = [];
+        window.closeDrawer();
+        appShell.classList.remove('authenticated');
+        loginScreen.style.display = 'flex';
+        userEmailLabel.textContent = "";
+    }
+
+    lucide.createIcons();
+});
+
+// Hent data i sanntid fra Firebase når bruker er innlogget
+function startRealtimeListener() {
+    unsubscribeItems = onSnapshot(utstyrRef, (snapshot) => {
+        allItems = [];
+        snapshot.forEach((docSnap) => {
+            const data = docSnap.data();
+            const lantTil = data.lantTil || "";
+            const status = data.status || (lantTil ? "Utlånt" : "Tilgjengelig");
+            const kategori = gyldigeKategorier.includes(data.kategori) ? data.kategori : "Annet utstyr";
+
+            allItems.push({
+                id: docSnap.id,
+                utstyr: data.utstyr || "Uten navn",
+                kategori: kategori,
+                storrelse: data.storrelse || "",
+                serienummer: data.serienummer || "-",
+                status: status,
+                lantTil: lantTil,
+                utlansdato: data.utlansdato || "",
+                returdato: data.returdato || ""
+            });
+        });
+
+        allItems.sort((a, b) => a.utstyr.localeCompare(b.utstyr, 'no', { numeric: true }));
+
+        updateStats();
+        window.renderTable();
+    }, (error) => {
+        console.error("Firebase feil:", error);
+        document.getElementById('liste').innerHTML = `
+            <tr><td colspan="10" style="color: #ef4444; text-align:center; padding: 20px;">
+                Kunne ikke lese data fra Firebase. Sjekk Firestore-reglene for innloggede brukere.
+            </td></tr>`;
+    });
+}
+
+function updateStats() {
+    const total = allItems.length;
+    const lent = allItems.filter(i => i.status === "Utlånt").length;
+    const available = total - lent;
+
+    document.getElementById('statTotal').textContent = total;
+    document.getElementById('statAvailable').textContent = available;
+    document.getElementById('statLent').textContent = lent;
+    document.getElementById('pillAvailable').textContent = `${available} Ledig`;
+    document.getElementById('pillLent').textContent = `${lent} Utlånt`;
+}
+
+function formatDateNO(dateStr) {
+    if (!dateStr) return "-";
+    if (dateStr.includes("-")) {
+        const [y, m, d] = dateStr.split("-");
+        return `${d}.${m}.${y}`;
+    }
+    return dateStr;
+}
+
+window.renderTable = function() {
+    const tbody = document.getElementById('liste');
+    const search = document.getElementById('searchInput').value.toLowerCase().trim();
+
+    const filtered = allItems.filter(item => {
+        if (currentFilter === 'Utlånt' && item.status !== 'Utlånt') return false;
+        if (currentFilter === 'Tilgjengelig' && item.status !== 'Tilgjengelig') return false;
+        if (gyldigeKategorier.includes(currentFilter) && item.kategori !== currentFilter) return false;
+
+        if (search) {
+            const match =
+                item.utstyr.toLowerCase().includes(search) ||
+                item.lantTil.toLowerCase().includes(search) ||
+                item.serienummer.toLowerCase().includes(search) ||
+                item.kategori.toLowerCase().includes(search) ||
+                item.storrelse.toLowerCase().includes(search);
+            if (!match) return false;
+        }
+        return true;
+    });
+
+    if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; color: var(--text-secondary); padding: 28px;">Ingen utstyr funnet. Klikk "+ Nytt utstyr" for å legge til.</td></tr>`;
+        return;
+    }
+
+    tbody.innerHTML = filtered.map((item, idx) => {
+        const isLent = item.status === "Utlånt";
+        const badgeClass = isLent ? "badge-lent" : "badge-available";
+        const viserStorrelse = item.storrelse || "-";
+
+        return `
+            <tr>
+                <td style="color: var(--text-secondary);">${idx + 1}</td>
+                <td style="font-weight: 600;">${item.utstyr}</td>
+                <td style="color: var(--text-secondary);">${item.kategori}</td>
+                <td>${viserStorrelse}</td>
+                <td>${item.serienummer || '-'}</td>
+                <td><span class="badge ${badgeClass}">${item.status}</span></td>
+                <td>${item.lantTil || '-'}</td>
+                <td>${formatDateNO(item.utlansdato)}</td>
+                <td>${formatDateNO(item.returdato)}</td>
+                <td>
+                    <div class="actions-cell">
+                        <button class="icon-btn" title="${isLent ? 'Registrer retur' : 'Lån ut raskt'}" onclick="quickToggleLoan('${item.id}')">
+                            <i data-lucide="arrow-left-right"></i>
+                        </button>
+                        <button class="icon-btn" title="Rediger utstyr" onclick="openDrawer('${item.id}')">
+                            <i data-lucide="pencil"></i>
+                        </button>
+                        <button class="icon-btn delete" title="Slett" onclick="deleteItem('${item.id}', '${item.utstyr}')">
+                            <i data-lucide="trash-2"></i>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+        `;
+    }).join('');
+
+    lucide.createIcons();
+};
+
+window.setFilter = function(filter, clickedEl) {
+    currentFilter = filter;
+
+    document.querySelectorAll('#desktopNav .nav-item, #mobileNav .mobile-chip').forEach(el => {
+        el.classList.toggle('active', el.dataset.filter === filter);
+    });
+
+    if (clickedEl && clickedEl.scrollIntoView) {
+        clickedEl.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+
+    const titles = {
+        'alle': 'Utstyrsoversikt – Alle',
+        'Utlånt': 'Utlånt utstyr',
+        'Tilgjengelig': 'Tilgjengelig utstyr',
+        'Klappskøyter': 'Klappskøyter',
+        'Rulleskøyter': 'Rulleskøyter',
+        'MyLaps brikke': 'MyLaps brikke',
+        'Annet utstyr': 'Annet utstyr'
+    };
+    document.getElementById('viewTitle').textContent = titles[filter] || 'Utstyrsoversikt';
+    window.renderTable();
+};
+
+window.toggleSizeHint = function() {
+    const kat = document.getElementById('fKategori').value;
+    const label = document.getElementById('sizeLabel');
+    const input = document.getElementById('fStorrelse');
+
+    if (kat === 'Klappskøyter' || kat === 'Rulleskøyter') {
+        label.textContent = `Størrelse (${kat.toLowerCase()})`;
+        input.placeholder = "F.eks. 38, 41, 42.5";
+    } else {
+        label.textContent = "Størrelse (valgfritt)";
+        input.placeholder = "F.eks. M, L eller la stå tom";
+    }
+};
+
+window.openDrawer = function(docId = null) {
+    const backdrop = document.getElementById('drawerBackdrop');
+    document.getElementById('editDocId').value = docId || "";
+
+    if (docId) {
+        const item = allItems.find(i => i.id === docId);
+        if (!item) return;
+
+        document.getElementById('drawerTitle').textContent = "Rediger utstyr";
+        document.getElementById('drawerSub').textContent = `Redigerer: ${item.utstyr}`;
+        document.getElementById('fUtstyr').value = item.utstyr;
+        document.getElementById('fKategori').value = item.kategori;
+        document.getElementById('fStorrelse').value = item.storrelse;
+        document.getElementById('fSerienummer').value = item.serienummer === "-" ? "" : item.serienummer;
+        document.getElementById('fStatus').value = item.status;
+        document.getElementById('fLantTil').value = item.lantTil;
+        document.getElementById('fUtlansdato').value = item.utlansdato;
+        document.getElementById('fReturdato').value = item.returdato;
+    } else {
+        const defaultKat = gyldigeKategorier.includes(currentFilter) ? currentFilter : "Klappskøyter";
+        document.getElementById('drawerTitle').textContent = "Legg til nytt utstyr";
+        document.getElementById('drawerSub').textContent = "Registrer nytt utstyr i klubbens oversikt";
+        document.getElementById('fUtstyr').value = "";
+        document.getElementById('fKategori').value = defaultKat;
+        document.getElementById('fStorrelse').value = "";
+        document.getElementById('fSerienummer').value = "";
+        document.getElementById('fStatus').value = "Tilgjengelig";
+        document.getElementById('fLantTil').value = "";
+        document.getElementById('fUtlansdato').value = "";
+        document.getElementById('fReturdato').value = "";
+    }
+
+    window.toggleSizeHint();
+    backdrop.classList.add('open');
+};
+
+window.closeDrawer = function() {
+    document.getElementById('drawerBackdrop').classList.remove('open');
+};
+
+window.closeDrawerOnBackdrop = function(e) {
+    if (e.target.id === 'drawerBackdrop') {
+        window.closeDrawer();
+    }
+};
+
+window.toggleLoanFields = function() {
+    const status = document.getElementById('fStatus').value;
+    const today = new Date().toISOString().split('T')[0];
+    if (status === 'Utlånt' && !document.getElementById('fUtlansdato').value) {
+        document.getElementById('fUtlansdato').value = today;
+    } else if (status === 'Tilgjengelig') {
+        document.getElementById('fLantTil').value = "";
+        document.getElementById('fUtlansdato').value = "";
+        document.getElementById('fReturdato').value = "";
+    }
+};
+
+window.saveItem = async function() {
+    const docId = document.getElementById('editDocId').value;
+    const utstyr = document.getElementById('fUtstyr').value.trim();
+
+    if (!utstyr) {
+        alert("Du må skrive inn et utstyrsnavn.");
+        return;
+    }
+
+    const payload = {
+        utstyr: utstyr,
+        kategori: document.getElementById('fKategori').value,
+        storrelse: document.getElementById('fStorrelse').value.trim(),
+        serienummer: document.getElementById('fSerienummer').value.trim() || "-",
+        status: document.getElementById('fStatus').value,
+        lantTil: document.getElementById('fLantTil').value.trim(),
+        utlansdato: document.getElementById('fUtlansdato').value,
+        returdato: document.getElementById('fReturdato').value
+    };
+
+    try {
+        if (docId) {
+            await updateDoc(doc(db, "utstyr", docId), payload);
+        } else {
+            await addDoc(utstyrRef, payload);
+        }
+        window.closeDrawer();
+    } catch (error) {
+        console.error("Feil ved lagring:", error);
+        alert("Kunne ikke lagre til Firebase: " + error.message);
+    }
+};
+
+window.quickToggleLoan = async function(docId) {
+    const item = allItems.find(i => i.id === docId);
+    if (!item) return;
+
+    const today = new Date().toISOString().split('T')[0];
+
+    if (item.status === "Utlånt") {
+        if (confirm(`Markere "${item.utstyr}" (lånt av ${item.lantTil}) som levert tilbake?`)) {
+            await updateDoc(doc(db, "utstyr", docId), {
+                status: "Tilgjengelig",
+                lantTil: "",
+                utlansdato: "",
+                returdato: today
+            });
+        }
+    } else {
+        const navn = prompt(`Hvem skal låne "${item.utstyr}"?`);
+        if (navn && navn.trim()) {
+            await updateDoc(doc(db, "utstyr", docId), {
+                status: "Utlånt",
+                lantTil: navn.trim(),
+                utlansdato: today,
+                returdato: ""
+            });
+        }
+    }
+};
+
+window.deleteItem = async function(docId, name) {
+    if (confirm(`Er du sikker på at du vil slette "${name}" helt fra listen?`)) {
+        try {
+            await deleteDoc(doc(db, "utstyr", docId));
+        } catch (error) {
+            console.error("Feil ved sletting:", error);
+            alert("Kunne ikke slette: " + error.message);
+        }
+    }
+};
+
+window.exportCSV = function() {
+    const headers = ["Utstyr", "Kategori", "Størrelse", "Serienummer", "Status", "Lånt til", "Utlånsdato", "Returdato"];
+    const rows = allItems.map(i => [
+        `"${i.utstyr}"`,
+        `"${i.kategori}"`,
+        `"${i.storrelse}"`,
+        `"${i.serienummer}"`,
+        `"${i.status}"`,
+        `"${i.lantTil}"`,
+        `"${formatDateNO(i.utlansdato)}"`,
+        `"${formatDateNO(i.returdato)}"`
+    ]);
+
+    const csvContent = "data:text/csv;charset=utf-8,\uFEFF"
+        + headers.join(";") + "\n"
+        + rows.map(e => e.join(";")).join("\n");
+
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", `arendalsk-utstyr-${new Date().toISOString().split('T')[0]}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+};
+
+lucide.createIcons();
+</script>
+
+</body>
+</html>
