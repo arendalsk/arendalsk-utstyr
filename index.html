@@ -150,6 +150,127 @@ function slett(index) {
 // Kjør visListe() med en gang siden åpnes
 visListe();
 </script>
+    <script type="module">
+
+
+
+import { initializeApp }
+
+from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+
+
+
+import {
+
+getFirestore,
+
+collection,
+
+addDoc,
+
+getDocs
+
+}
+
+from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+
+
+const firebaseConfig = {
+
+apiKey: "AIzaSyDt-HLdW7YtCVzuZ7eWtSPYsVnhCvCU_84",
+
+authDomain:  "arendal-sk-utstyr-1dcba.firebaseapp.com",
+
+projectId: "arendal-sk-utstyr-1dcba",
+
+};
+
+
+
+const app = initializeApp(firebaseConfig);
+
+const db = getFirestore(app);
+
+
+
+window.lagre = async function(){
+
+
+
+await addDoc(
+
+collection(db,"utstyr"),
+
+{
+
+utstyr:document.getElementById('navn').value,
+
+lantTil:document.getElementById('eier').value
+
+});
+
+
+
+visData();
+
+}
+
+
+
+async function visData(){
+
+
+
+const tbody=
+
+document.getElementById('liste');
+
+
+
+tbody.innerHTML='';
+
+
+
+const querySnapshot=
+
+await getDocs(
+
+collection(db,"utstyr")
+
+);
+
+
+
+querySnapshot.forEach((doc)=>{
+
+
+
+tbody.innerHTML+=`
+
+<tr>
+
+<td>${doc.data().utstyr}</td>
+
+<td>${doc.data().lantTil}</td>
+
+</tr>
+
+`;
+
+
+
+});
+
+}
+
+
+
+visData();
+
+
+
+</script>
 
 </body>
 </html>
