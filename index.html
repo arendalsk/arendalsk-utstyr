@@ -42,6 +42,69 @@ body {
     min-height: 100vh;
 }
 
+/* Innloggingsskjerm */
+.login-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 390px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 28px;
+}
+
+.login-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.login-header h1 {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.login-header p {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.login-error {
+    background-color: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    color: #fca5a5;
+    font-size: 13px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    display: none;
+}
+
+.login-error.visible {
+    display: block;
+}
+
+/* Hovedapp (skjult til man er logget inn) */
+#appShell {
+    display: none;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+#appShell.authenticated {
+    display: flex;
+}
+
 /* Topbar */
 header {
     height: 64px;
@@ -113,10 +176,16 @@ header {
 .header-status {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 12px;
     font-size: 13px;
     color: var(--text-secondary);
     flex-shrink: 0;
+}
+
+.live-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
 }
 
 .live-dot {
@@ -126,6 +195,15 @@ header {
     border-radius: 50%;
     display: inline-block;
     box-shadow: 0 0 8px var(--green-text);
+}
+
+.user-email {
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--text-primary);
+    font-size: 12px;
 }
 
 /* Mobil-menyrad (skjult på desktop) */
@@ -293,6 +371,11 @@ main {
 
 .btn:hover {
     background-color: var(--bg-hover);
+}
+
+.btn-sm {
+    padding: 6px 10px;
+    font-size: 12px;
 }
 
 .btn-primary {
@@ -534,6 +617,9 @@ tbody tr:hover {
     .brand h1 {
         font-size: 16px;
     }
+    .user-email {
+        display: none;
+    }
     .search-box {
         order: 3;
         max-width: 100%;
@@ -557,202 +643,244 @@ tbody tr:hover {
 </head>
 <body>
 
-<header>
-    <div class="brand">
-        <img src="ASK_gold_triangel_uten_bakgrunn.png" alt="Arendal SK logo" class="ask-logo">
-        <h1>Arendal SK Utstyr</h1>
-    </div>
+<!-- Innloggingsskjerm -->
+<div class="login-screen" id="loginScreen">
+    <form class="login-card" id="loginForm" onsubmit="loginUser(event)">
+        <div class="login-header">
+            <img src="ASK_gold_triangel_uten_bakgrunn.png" alt="Arendal SK logo" class="ask-logo" style="height: 48px;">
+            <h1>Arendal SK Utstyr</h1>
+            <p>Logg inn med klubbkonto for å se og administrere utstyr</p>
+        </div>
 
-    <div class="search-box">
-        <i data-lucide="search"></i>
-        <input type="text" id="searchInput" placeholder="Søk etter utstyr, låntaker, størrelse eller serienummer..." oninput="renderTable()">
-    </div>
+        <div class="login-error" id="loginError"></div>
 
-    <div class="header-status">
-        <span class="live-dot"></span>
-        <span>Tilkoblet</span>
-    </div>
-</header>
+        <div class="form-group">
+            <label for="loginEmail">E-postadresse</label>
+            <input type="email" id="loginEmail" placeholder="navn@arendalsk.no" required autocomplete="email">
+        </div>
 
-<!-- Synlig filter-meny på mobil -->
-<div class="mobile-nav" id="mobileNav">
-    <button class="mobile-chip active" data-filter="alle" onclick="setFilter('alle', this)">
-        <i data-lucide="list"></i> Alle
-    </button>
-    <button class="mobile-chip" data-filter="Utlånt" onclick="setFilter('Utlånt', this)">
-        <i data-lucide="arrow-left-right"></i> Utlånt
-    </button>
-    <button class="mobile-chip" data-filter="Tilgjengelig" onclick="setFilter('Tilgjengelig', this)">
-        <i data-lucide="check-circle"></i> Ledig
-    </button>
-    <button class="mobile-chip" data-filter="Klappskøyter" onclick="setFilter('Klappskøyter', this)">
-        <i data-lucide="footprints"></i> Klappskøyter
-    </button>
-    <button class="mobile-chip" data-filter="Rulleskøyter" onclick="setFilter('Rulleskøyter', this)">
-        <i data-lucide="disc"></i> Rulleskøyter
-    </button>
-    <button class="mobile-chip" data-filter="MyLaps brikke" onclick="setFilter('MyLaps brikke', this)">
-        <i data-lucide="cpu"></i> MyLaps brikke
-    </button>
-    <button class="mobile-chip" data-filter="Annet utstyr" onclick="setFilter('Annet utstyr', this)">
-        <i data-lucide="package"></i> Annet utstyr
-    </button>
+        <div class="form-group">
+            <label for="loginPassword">Passord</label>
+            <input type="password" id="loginPassword" placeholder="Skriv inn passord" required autocomplete="current-password">
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="loginBtn" style="width: 100%; justify-content: center; padding: 11px;">
+            <i data-lucide="log-in"></i> Logg inn
+        </button>
+    </form>
 </div>
 
-<div class="layout">
-    <aside id="desktopNav">
-        <button class="nav-item active" data-filter="alle" onclick="setFilter('alle', this)">
-            <i data-lucide="list"></i> Alle utstyr
-        </button>
-        <button class="nav-item" data-filter="Utlånt" onclick="setFilter('Utlånt', this)">
-            <i data-lucide="arrow-left-right"></i> Utlånt nå
-        </button>
-        <button class="nav-item" data-filter="Tilgjengelig" onclick="setFilter('Tilgjengelig', this)">
-            <i data-lucide="check-circle"></i> Tilgjengelig
-        </button>
-        <button class="nav-item" data-filter="Klappskøyter" onclick="setFilter('Klappskøyter', this)">
-            <i data-lucide="footprints"></i> Klappskøyter
-        </button>
-        <button class="nav-item" data-filter="Rulleskøyter" onclick="setFilter('Rulleskøyter', this)">
-            <i data-lucide="disc"></i> Rulleskøyter
-        </button>
-        <button class="nav-item" data-filter="MyLaps brikke" onclick="setFilter('MyLaps brikke', this)">
-            <i data-lucide="cpu"></i> MyLaps brikke
-        </button>
-        <button class="nav-item" data-filter="Annet utstyr" onclick="setFilter('Annet utstyr', this)">
-            <i data-lucide="package"></i> Annet utstyr
-        </button>
-    </aside>
-
-    <main>
-        <div class="stats-grid">
-            <div class="stat-card">
-                <span>Totalt utstyr</span>
-                <strong id="statTotal">0</strong>
-            </div>
-            <div class="stat-card">
-                <span>Tilgjengelig</span>
-                <strong id="statAvailable" style="color: var(--green-text);">0</strong>
-            </div>
-            <div class="stat-card">
-                <span>Utlånt nå</span>
-                <strong id="statLent" style="color: var(--amber-text);">0</strong>
-            </div>
+<!-- Hovedapplikasjon -->
+<div id="appShell">
+    <header>
+        <div class="brand">
+            <img src="ASK_gold_triangel_uten_bakgrunn.png" alt="Arendal SK logo" class="ask-logo">
+            <h1>Arendal SK Utstyr</h1>
         </div>
 
-        <div class="toolbar">
-            <div class="toolbar-left">
-                <h2 id="viewTitle">Utstyrsoversikt – Alle</h2>
-                <span class="pill pill-green" id="pillAvailable">0 Ledig</span>
-                <span class="pill pill-amber" id="pillLent">0 Utlånt</span>
-            </div>
-
-            <div class="toolbar-actions">
-                <button class="btn btn-primary" onclick="openDrawer()">
-                    <i data-lucide="plus"></i> Nytt utstyr
-                </button>
-                <button class="btn" onclick="exportCSV()">
-                    <i data-lucide="download"></i> Eksporter
-                </button>
-            </div>
+        <div class="search-box">
+            <i data-lucide="search"></i>
+            <input type="text" id="searchInput" placeholder="Søk etter utstyr, låntaker, størrelse eller serienummer..." oninput="renderTable()">
         </div>
 
-        <div class="table-container">
-            <table>
-                <thead>
-                    <tr>
-                        <th>#</th>
-                        <th>Utstyr</th>
-                        <th>Kategori</th>
-                        <th>Størrelse</th>
-                        <th>Serienummer</th>
-                        <th>Status</th>
-                        <th>Lånt til</th>
-                        <th>Utlånsdato</th>
-                        <th>Returdato</th>
-                        <th>Handlinger</th>
-                    </tr>
-                </thead>
-                <tbody id="liste">
-                    <tr><td colspan="10" style="text-align:center; color: var(--text-secondary); padding: 30px;">Laster utstyr fra Firebase...</td></tr>
-                </tbody>
-            </table>
-        </div>
-    </main>
-</div>
-
-<!-- Sidepanel for Legg til / Rediger -->
-<div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawerOnBackdrop(event)">
-    <div class="drawer">
-        <div class="drawer-header">
-            <div>
-                <h3 id="drawerTitle">Rediger utstyr</h3>
-                <p id="drawerSub">Oppdater informasjon og lagre i databasen</p>
-            </div>
-            <button class="icon-btn" onclick="closeDrawer()">
-                <i data-lucide="x"></i>
+        <div class="header-status">
+            <span class="live-indicator">
+                <span class="live-dot"></span>
+                <span>Tilkoblet</span>
+            </span>
+            <span class="user-email" id="userEmailLabel"></span>
+            <button class="btn btn-sm" onclick="logoutUser()">
+                <i data-lucide="log-out"></i> Logg ut
             </button>
         </div>
+    </header>
 
-        <input type="hidden" id="editDocId">
+    <!-- Synlig filter-meny på mobil -->
+    <div class="mobile-nav" id="mobileNav">
+        <button class="mobile-chip active" data-filter="alle" onclick="setFilter('alle', this)">
+            <i data-lucide="list"></i> Alle
+        </button>
+        <button class="mobile-chip" data-filter="Utlånt" onclick="setFilter('Utlånt', this)">
+            <i data-lucide="arrow-left-right"></i> Utlånt
+        </button>
+        <button class="mobile-chip" data-filter="Tilgjengelig" onclick="setFilter('Tilgjengelig', this)">
+            <i data-lucide="check-circle"></i> Ledig
+        </button>
+        <button class="mobile-chip" data-filter="Klappskøyter" onclick="setFilter('Klappskøyter', this)">
+            <i data-lucide="footprints"></i> Klappskøyter
+        </button>
+        <button class="mobile-chip" data-filter="Rulleskøyter" onclick="setFilter('Rulleskøyter', this)">
+            <i data-lucide="disc"></i> Rulleskøyter
+        </button>
+        <button class="mobile-chip" data-filter="MyLaps brikke" onclick="setFilter('MyLaps brikke', this)">
+            <i data-lucide="cpu"></i> MyLaps brikke
+        </button>
+        <button class="mobile-chip" data-filter="Annet utstyr" onclick="setFilter('Annet utstyr', this)">
+            <i data-lucide="package"></i> Annet utstyr
+        </button>
+    </div>
 
-        <div class="form-group">
-            <label for="fUtstyr">Utstyrsnavn *</label>
-            <input type="text" id="fUtstyr" placeholder="F.eks. Klappskøyte 04 eller Brikke 12">
-        </div>
+    <div class="layout">
+        <aside id="desktopNav">
+            <button class="nav-item active" data-filter="alle" onclick="setFilter('alle', this)">
+                <i data-lucide="list"></i> Alle utstyr
+            </button>
+            <button class="nav-item" data-filter="Utlånt" onclick="setFilter('Utlånt', this)">
+                <i data-lucide="arrow-left-right"></i> Utlånt nå
+            </button>
+            <button class="nav-item" data-filter="Tilgjengelig" onclick="setFilter('Tilgjengelig', this)">
+                <i data-lucide="check-circle"></i> Tilgjengelig
+            </button>
+            <button class="nav-item" data-filter="Klappskøyter" onclick="setFilter('Klappskøyter', this)">
+                <i data-lucide="footprints"></i> Klappskøyter
+            </button>
+            <button class="nav-item" data-filter="Rulleskøyter" onclick="setFilter('Rulleskøyter', this)">
+                <i data-lucide="disc"></i> Rulleskøyter
+            </button>
+            <button class="nav-item" data-filter="MyLaps brikke" onclick="setFilter('MyLaps brikke', this)">
+                <i data-lucide="cpu"></i> MyLaps brikke
+            </button>
+            <button class="nav-item" data-filter="Annet utstyr" onclick="setFilter('Annet utstyr', this)">
+                <i data-lucide="package"></i> Annet utstyr
+            </button>
+        </aside>
 
-        <div class="form-group">
-            <label for="fKategori">Kategori</label>
-            <select id="fKategori" onchange="toggleSizeHint()">
-                <option value="Klappskøyter">Klappskøyter</option>
-                <option value="Rulleskøyter">Rulleskøyter</option>
-                <option value="MyLaps brikke">MyLaps brikke</option>
-                <option value="Annet utstyr">Annet utstyr</option>
-            </select>
-        </div>
+        <main>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>Totalt utstyr</span>
+                    <strong id="statTotal">0</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Tilgjengelig</span>
+                    <strong id="statAvailable" style="color: var(--green-text);">0</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Utlånt nå</span>
+                    <strong id="statLent" style="color: var(--amber-text);">0</strong>
+                </div>
+            </div>
 
-        <div class="form-group" id="sizeGroup">
-            <label for="fStorrelse" id="sizeLabel">Størrelse (f.eks. 39, 42, 43.5)</label>
-            <input type="text" id="fStorrelse" placeholder="Skriv inn størrelse">
-        </div>
+            <div class="toolbar">
+                <div class="toolbar-left">
+                    <h2 id="viewTitle">Utstyrsoversikt – Alle</h2>
+                    <span class="pill pill-green" id="pillAvailable">0 Ledig</span>
+                    <span class="pill pill-amber" id="pillLent">0 Utlånt</span>
+                </div>
 
-        <div class="form-group">
-            <label for="fSerienummer">Serienummer / Brikke-ID</label>
-            <input type="text" id="fSerienummer" placeholder="F.eks. 4336">
-        </div>
+                <div class="toolbar-actions">
+                    <button class="btn btn-primary" onclick="openDrawer()">
+                        <i data-lucide="plus"></i> Nytt utstyr
+                    </button>
+                    <button class="btn" onclick="exportCSV()">
+                        <i data-lucide="download"></i> Eksporter
+                    </button>
+                </div>
+            </div>
 
-        <div class="form-group">
-            <label for="fStatus">Status</label>
-            <select id="fStatus" onchange="toggleLoanFields()">
-                <option value="Tilgjengelig">Tilgjengelig</option>
-                <option value="Utlånt">Utlånt</option>
-            </select>
-        </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Utstyr</th>
+                            <th>Kategori</th>
+                            <th>Størrelse</th>
+                            <th>Serienummer</th>
+                            <th>Status</th>
+                            <th>Lånt til</th>
+                            <th>Utlånsdato</th>
+                            <th>Returdato</th>
+                            <th>Handlinger</th>
+                        </tr>
+                    </thead>
+                    <tbody id="liste">
+                        <tr><td colspan="10" style="text-align:center; color: var(--text-secondary); padding: 30px;">Laster utstyr fra Firebase...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
 
-        <div class="form-group">
-            <label for="fLantTil">Lånt til (Navn)</label>
-            <input type="text" id="fLantTil" placeholder="Navn på utøver/låntaker">
-        </div>
+    <!-- Sidepanel for Legg til / Rediger -->
+    <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawerOnBackdrop(event)">
+        <div class="drawer">
+            <div class="drawer-header">
+                <div>
+                    <h3 id="drawerTitle">Rediger utstyr</h3>
+                    <p id="drawerSub">Oppdater informasjon og lagre i databasen</p>
+                </div>
+                <button class="icon-btn" onclick="closeDrawer()">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
 
-        <div class="form-group">
-            <label for="fUtlansdato">Utlånsdato</label>
-            <input type="date" id="fUtlansdato">
-        </div>
+            <input type="hidden" id="editDocId">
 
-        <div class="form-group">
-            <label for="fReturdato">Returdato</label>
-            <input type="date" id="fReturdato">
-        </div>
+            <div class="form-group">
+                <label for="fUtstyr">Utstyrsnavn *</label>
+                <input type="text" id="fUtstyr" placeholder="F.eks. Klappskøyte 04 eller Brikke 12">
+            </div>
 
-        <div class="drawer-footer">
-            <button class="btn btn-primary" onclick="saveItem()">Lagre endringer</button>
-            <button class="btn" onclick="closeDrawer()">Avbryt</button>
+            <div class="form-group">
+                <label for="fKategori">Kategori</label>
+                <select id="fKategori" onchange="toggleSizeHint()">
+                    <option value="Klappskøyter">Klappskøyter</option>
+                    <option value="Rulleskøyter">Rulleskøyter</option>
+                    <option value="MyLaps brikke">MyLaps brikke</option>
+                    <option value="Annet utstyr">Annet utstyr</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="sizeGroup">
+                <label for="fStorrelse" id="sizeLabel">Størrelse (klappskøyter)</label>
+                <input type="text" id="fStorrelse" placeholder="F.eks. 38, 41, 42.5">
+            </div>
+
+            <div class="form-group">
+                <label for="fSerienummer">Serienummer / Brikke-ID</label>
+                <input type="text" id="fSerienummer" placeholder="F.eks. 4336">
+            </div>
+
+            <div class="form-group">
+                <label for="fStatus">Status</label>
+                <select id="fStatus" onchange="toggleLoanFields()">
+                    <option value="Tilgjengelig">Tilgjengelig</option>
+                    <option value="Utlånt">Utlånt</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="fLantTil">Lånt til (Navn)</label>
+                <input type="text" id="fLantTil" placeholder="Navn på utøver/låntaker">
+            </div>
+
+            <div class="form-group">
+                <label for="fUtlansdato">Utlånsdato</label>
+                <input type="date" id="fUtlansdato">
+            </div>
+
+            <div class="form-group">
+                <label for="fReturdato">Returdato</label>
+                <input type="date" id="fReturdato">
+            </div>
+
+            <div class="drawer-footer">
+                <button class="btn btn-primary" onclick="saveItem()">Lagre endringer</button>
+                <button class="btn" onclick="closeDrawer()">Avbryt</button>
+            </div>
         </div>
     </div>
 </div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+import {
+    getAuth,
+    onAuthStateChanged,
+    signInWithEmailAndPassword,
+    signOut
+} from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
 import {
     getFirestore,
     collection,
@@ -771,6 +899,7 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
 const db = getFirestore(app);
 const utstyrRef = collection(db, "utstyr");
 
@@ -778,40 +907,104 @@ const gyldigeKategorier = ["Klappskøyter", "Rulleskøyter", "MyLaps brikke", "A
 
 let allItems = [];
 let currentFilter = 'alle';
+let unsubscribeItems = null;
 
-// Hent data i sanntid fra Firebase
-onSnapshot(utstyrRef, (snapshot) => {
-    allItems = [];
-    snapshot.forEach((docSnap) => {
-        const data = docSnap.data();
-        const lantTil = data.lantTil || "";
-        const status = data.status || (lantTil ? "Utlånt" : "Tilgjengelig");
-        const kategori = gyldigeKategorier.includes(data.kategori) ? data.kategori : "Annet utstyr";
+// Logg inn bruker
+window.loginUser = async function(event) {
+    event.preventDefault();
+    const email = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPassword').value;
+    const errorEl = document.getElementById('loginError');
+    const loginBtn = document.getElementById('loginBtn');
 
-        allItems.push({
-            id: docSnap.id,
-            utstyr: data.utstyr || "Uten navn",
-            kategori: kategori,
-            storrelse: data.storrelse || "",
-            serienummer: data.serienummer || "-",
-            status: status,
-            lantTil: lantTil,
-            utlansdato: data.utlansdato || "",
-            returdato: data.returdato || ""
-        });
-    });
+    errorEl.classList.remove('visible');
+    errorEl.textContent = "";
+    loginBtn.disabled = true;
 
-    allItems.sort((a, b) => a.utstyr.localeCompare(b.utstyr, 'no', { numeric: true }));
+    try {
+        await signInWithEmailAndPassword(auth, email, password);
+        document.getElementById('loginForm').reset();
+    } catch (error) {
+        console.error("Innloggingsfeil:", error);
+        errorEl.textContent = "Feil e-postadresse eller passord. Prøv igjen.";
+        errorEl.classList.add('visible');
+    } finally {
+        loginBtn.disabled = false;
+        lucide.createIcons();
+    }
+};
 
-    updateStats();
-    window.renderTable();
-}, (error) => {
-    console.error("Firebase feil:", error);
-    document.getElementById('liste').innerHTML = `
-        <tr><td colspan="10" style="color: #ef4444; text-align:center; padding: 20px;">
-            Kunne ikke koble til Firebase. Sjekk at Firestore Rules tillater lesing/skriving.
-        </td></tr>`;
+// Logg ut bruker
+window.logoutUser = async function() {
+    try {
+        await signOut(auth);
+    } catch (error) {
+        console.error("Utloggingsfeil:", error);
+    }
+};
+
+// Overvåk innloggingsstatus
+onAuthStateChanged(auth, (user) => {
+    const loginScreen = document.getElementById('loginScreen');
+    const appShell = document.getElementById('appShell');
+    const userEmailLabel = document.getElementById('userEmailLabel');
+
+    if (unsubscribeItems) {
+        unsubscribeItems();
+        unsubscribeItems = null;
+    }
+
+    if (user) {
+        loginScreen.style.display = 'none';
+        appShell.classList.add('authenticated');
+        userEmailLabel.textContent = user.email || "";
+        startRealtimeListener();
+    } else {
+        allItems = [];
+        window.closeDrawer();
+        appShell.classList.remove('authenticated');
+        loginScreen.style.display = 'flex';
+        userEmailLabel.textContent = "";
+    }
+
+    lucide.createIcons();
 });
+
+// Hent data i sanntid fra Firebase når bruker er innlogget
+function startRealtimeListener() {
+    unsubscribeItems = onSnapshot(utstyrRef, (snapshot) => {
+        allItems = [];
+        snapshot.forEach((docSnap) => {
+            const data = docSnap.data();
+            const lantTil = data.lantTil || "";
+            const status = data.status || (lantTil ? "Utlånt" : "Tilgjengelig");
+            const kategori = gyldigeKategorier.includes(data.kategori) ? data.kategori : "Annet utstyr";
+
+            allItems.push({
+                id: docSnap.id,
+                utstyr: data.utstyr || "Uten navn",
+                kategori: kategori,
+                storrelse: data.storrelse || "",
+                serienummer: data.serienummer || "-",
+                status: status,
+                lantTil: lantTil,
+                utlansdato: data.utlansdato || "",
+                returdato: data.returdato || ""
+            });
+        });
+
+        allItems.sort((a, b) => a.utstyr.localeCompare(b.utstyr, 'no', { numeric: true }));
+
+        updateStats();
+        window.renderTable();
+    }, (error) => {
+        console.error("Firebase feil:", error);
+        document.getElementById('liste').innerHTML = `
+            <tr><td colspan="10" style="color: #ef4444; text-align:center; padding: 20px;">
+                Kunne ikke lese data fra Firebase. Sjekk Firestore-reglene for innloggede brukere.
+            </td></tr>`;
+    });
+}
 
 function updateStats() {
     const total = allItems.length;
