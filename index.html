@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Arendal SK Utstyr</title>
+<link rel="icon" type="image/png" href="ASK_gold_triangel_uten_bakgrunn.png">
 <script src="https://unpkg.com/lucide@latest"></script>
 
 <style>
@@ -64,19 +65,10 @@ header {
 }
 
 .ask-logo {
-    width: 36px;
-    height: 32px;
-    background: #222;
-    border: 2px solid #d4af37;
-    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    padding-bottom: 3px;
-    font-size: 9px;
-    font-weight: 800;
-    color: #d4af37;
-    letter-spacing: 0.5px;
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+    display: block;
 }
 
 .brand h1 {
@@ -536,6 +528,9 @@ tbody tr:hover {
         flex-wrap: wrap;
         padding: 12px 14px;
     }
+    .ask-logo {
+        height: 30px;
+    }
     .brand h1 {
         font-size: 16px;
     }
@@ -564,7 +559,7 @@ tbody tr:hover {
 
 <header>
     <div class="brand">
-        <div class="ask-logo">ASK</div>
+        <img src="ASK_gold_triangel_uten_bakgrunn.png" alt="Arendal SK logo" class="ask-logo">
         <h1>Arendal SK Utstyr</h1>
     </div>
 
@@ -868,9 +863,7 @@ window.renderTable = function() {
     tbody.innerHTML = filtered.map((item, idx) => {
         const isLent = item.status === "Utlånt";
         const badgeClass = isLent ? "badge-lent" : "badge-available";
-        const viserStorrelse = (item.kategori === "Klappskøyter" || item.kategori === "Rulleskøyter")
-            ? (item.storrelse || "-")
-            : (item.storrelse || "-");
+        const viserStorrelse = item.storrelse || "-";
 
         return `
             <tr>
@@ -906,7 +899,6 @@ window.renderTable = function() {
 window.setFilter = function(filter, clickedEl) {
     currentFilter = filter;
 
-    // Synkroniser aktiv status på både desktop-meny og mobil-meny
     document.querySelectorAll('#desktopNav .nav-item, #mobileNav .mobile-chip').forEach(el => {
         el.classList.toggle('active', el.dataset.filter === filter);
     });
