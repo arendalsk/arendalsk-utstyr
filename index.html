@@ -49,6 +49,7 @@ header {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 12px;
     padding: 0 24px;
     position: sticky;
     top: 0;
@@ -58,7 +59,8 @@ header {
 .brand {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
+    flex-shrink: 0;
 }
 
 .ask-logo {
@@ -81,13 +83,13 @@ header {
     font-size: 18px;
     font-weight: 600;
     letter-spacing: -0.3px;
+    white-space: nowrap;
 }
 
 .search-box {
     position: relative;
     width: 100%;
     max-width: 420px;
-    margin: 0 20px;
 }
 
 .search-box i {
@@ -119,9 +121,10 @@ header {
 .header-status {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
     font-size: 13px;
     color: var(--text-secondary);
+    flex-shrink: 0;
 }
 
 .live-dot {
@@ -133,6 +136,50 @@ header {
     box-shadow: 0 0 8px var(--green-text);
 }
 
+/* Mobil-menyrad (skjult på desktop) */
+.mobile-nav {
+    display: none;
+    background-color: var(--bg-sidebar);
+    border-bottom: 1px solid var(--border-color);
+    padding: 8px 14px;
+    gap: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.mobile-nav::-webkit-scrollbar {
+    display: none;
+}
+
+.mobile-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.mobile-chip.active {
+    background-color: var(--accent);
+    color: var(--accent-text);
+    border-color: var(--accent);
+    font-weight: 600;
+}
+
+.mobile-chip i {
+    width: 14px;
+    height: 14px;
+}
+
 /* Layout */
 .layout {
     display: flex;
@@ -140,13 +187,14 @@ header {
 }
 
 aside {
-    width: 220px;
+    width: 230px;
     background-color: var(--bg-sidebar);
     border-right: 1px solid var(--border-color);
     padding: 20px 12px;
     display: flex;
     flex-direction: column;
     gap: 6px;
+    flex-shrink: 0;
 }
 
 .nav-item {
@@ -286,7 +334,7 @@ table {
 }
 
 th {
-    padding: 14px 16px;
+    padding: 14px 14px;
     color: var(--text-secondary);
     font-weight: 600;
     font-size: 12px;
@@ -294,12 +342,14 @@ th {
     letter-spacing: 0.4px;
     border-bottom: 1px solid var(--border-color);
     background-color: #191919;
+    white-space: nowrap;
 }
 
 td {
-    padding: 14px 16px;
+    padding: 13px 14px;
     border-bottom: 1px solid var(--border-color);
     vertical-align: middle;
+    white-space: nowrap;
 }
 
 tr:last-child td {
@@ -366,7 +416,7 @@ tbody tr:hover {
 .drawer-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(0, 0, 0, 0.65);
     display: none;
     justify-content: flex-end;
     z-index: 50;
@@ -378,7 +428,7 @@ tbody tr:hover {
 
 .drawer {
     width: 100%;
-    max-width: 400px;
+    max-width: 410px;
     background-color: var(--bg-card);
     border-left: 1px solid var(--border-color);
     height: 100%;
@@ -392,7 +442,7 @@ tbody tr:hover {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    margin-bottom: 24px;
+    margin-bottom: 22px;
     padding-bottom: 16px;
     border-bottom: 1px solid var(--border-color);
 }
@@ -409,7 +459,7 @@ tbody tr:hover {
 }
 
 .form-group {
-    margin-bottom: 16px;
+    margin-bottom: 15px;
 }
 
 .form-group label {
@@ -450,16 +500,16 @@ tbody tr:hover {
 /* Stats view */
 .stats-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 16px;
-    margin-bottom: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
 }
 
 .stat-card {
     background: var(--bg-card);
     border: 1px solid var(--border-color);
     border-radius: 12px;
-    padding: 20px;
+    padding: 18px;
 }
 
 .stat-card span {
@@ -469,8 +519,8 @@ tbody tr:hover {
 
 .stat-card strong {
     display: block;
-    font-size: 28px;
-    margin-top: 8px;
+    font-size: 26px;
+    margin-top: 6px;
     color: var(--text-primary);
 }
 
@@ -478,11 +528,34 @@ tbody tr:hover {
     aside {
         display: none;
     }
+    .mobile-nav {
+        display: flex;
+    }
     header {
-        padding: 0 14px;
+        height: auto;
+        flex-wrap: wrap;
+        padding: 12px 14px;
+    }
+    .brand h1 {
+        font-size: 16px;
+    }
+    .search-box {
+        order: 3;
+        max-width: 100%;
+        margin-top: 4px;
     }
     main {
-        padding: 16px;
+        padding: 16px 14px;
+    }
+    .stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+    .stat-card {
+        padding: 12px;
+    }
+    .stat-card strong {
+        font-size: 20px;
     }
 }
 </style>
@@ -497,7 +570,7 @@ tbody tr:hover {
 
     <div class="search-box">
         <i data-lucide="search"></i>
-        <input type="text" id="searchInput" placeholder="Søk etter utstyr, låntaker eller serienummer..." oninput="renderTable()">
+        <input type="text" id="searchInput" placeholder="Søk etter utstyr, låntaker, størrelse eller serienummer..." oninput="renderTable()">
     </div>
 
     <div class="header-status">
@@ -506,22 +579,53 @@ tbody tr:hover {
     </div>
 </header>
 
+<!-- Synlig filter-meny på mobil -->
+<div class="mobile-nav" id="mobileNav">
+    <button class="mobile-chip active" data-filter="alle" onclick="setFilter('alle', this)">
+        <i data-lucide="list"></i> Alle
+    </button>
+    <button class="mobile-chip" data-filter="Utlånt" onclick="setFilter('Utlånt', this)">
+        <i data-lucide="arrow-left-right"></i> Utlånt
+    </button>
+    <button class="mobile-chip" data-filter="Tilgjengelig" onclick="setFilter('Tilgjengelig', this)">
+        <i data-lucide="check-circle"></i> Ledig
+    </button>
+    <button class="mobile-chip" data-filter="Klappskøyter" onclick="setFilter('Klappskøyter', this)">
+        <i data-lucide="footprints"></i> Klappskøyter
+    </button>
+    <button class="mobile-chip" data-filter="Rulleskøyter" onclick="setFilter('Rulleskøyter', this)">
+        <i data-lucide="disc"></i> Rulleskøyter
+    </button>
+    <button class="mobile-chip" data-filter="MyLaps brikke" onclick="setFilter('MyLaps brikke', this)">
+        <i data-lucide="cpu"></i> MyLaps brikke
+    </button>
+    <button class="mobile-chip" data-filter="Annet utstyr" onclick="setFilter('Annet utstyr', this)">
+        <i data-lucide="package"></i> Annet utstyr
+    </button>
+</div>
+
 <div class="layout">
-    <aside>
-        <button class="nav-item active" onclick="setFilter('alle', this)">
+    <aside id="desktopNav">
+        <button class="nav-item active" data-filter="alle" onclick="setFilter('alle', this)">
             <i data-lucide="list"></i> Alle utstyr
         </button>
-        <button class="nav-item" onclick="setFilter('Utlånt', this)">
+        <button class="nav-item" data-filter="Utlånt" onclick="setFilter('Utlånt', this)">
             <i data-lucide="arrow-left-right"></i> Utlånt nå
         </button>
-        <button class="nav-item" onclick="setFilter('Tilgjengelig', this)">
+        <button class="nav-item" data-filter="Tilgjengelig" onclick="setFilter('Tilgjengelig', this)">
             <i data-lucide="check-circle"></i> Tilgjengelig
         </button>
-        <button class="nav-item" onclick="setFilter('chip', this)">
-            <i data-lucide="cpu"></i> My Laps / Brikker
+        <button class="nav-item" data-filter="Klappskøyter" onclick="setFilter('Klappskøyter', this)">
+            <i data-lucide="footprints"></i> Klappskøyter
         </button>
-        <button class="nav-item" onclick="setFilter('sykkel', this)">
-            <i data-lucide="bike"></i> Sykler
+        <button class="nav-item" data-filter="Rulleskøyter" onclick="setFilter('Rulleskøyter', this)">
+            <i data-lucide="disc"></i> Rulleskøyter
+        </button>
+        <button class="nav-item" data-filter="MyLaps brikke" onclick="setFilter('MyLaps brikke', this)">
+            <i data-lucide="cpu"></i> MyLaps brikke
+        </button>
+        <button class="nav-item" data-filter="Annet utstyr" onclick="setFilter('Annet utstyr', this)">
+            <i data-lucide="package"></i> Annet utstyr
         </button>
     </aside>
 
@@ -543,7 +647,7 @@ tbody tr:hover {
 
         <div class="toolbar">
             <div class="toolbar-left">
-                <h2 id="viewTitle">Utstyrsoversikt</h2>
+                <h2 id="viewTitle">Utstyrsoversikt – Alle</h2>
                 <span class="pill pill-green" id="pillAvailable">0 Ledig</span>
                 <span class="pill pill-amber" id="pillLent">0 Utlånt</span>
             </div>
@@ -565,6 +669,7 @@ tbody tr:hover {
                         <th>#</th>
                         <th>Utstyr</th>
                         <th>Kategori</th>
+                        <th>Størrelse</th>
                         <th>Serienummer</th>
                         <th>Status</th>
                         <th>Lånt til</th>
@@ -574,7 +679,7 @@ tbody tr:hover {
                     </tr>
                 </thead>
                 <tbody id="liste">
-                    <tr><td colspan="9" style="text-align:center; color: var(--text-secondary); padding: 30px;">Laster utstyr fra Firebase...</td></tr>
+                    <tr><td colspan="10" style="text-align:center; color: var(--text-secondary); padding: 30px;">Laster utstyr fra Firebase...</td></tr>
                 </tbody>
             </table>
         </div>
@@ -598,17 +703,22 @@ tbody tr:hover {
 
         <div class="form-group">
             <label for="fUtstyr">Utstyrsnavn *</label>
-            <input type="text" id="fUtstyr" placeholder="F.eks. ASK 01 eller Sykkel 12">
+            <input type="text" id="fUtstyr" placeholder="F.eks. Klappskøyte 04 eller Brikke 12">
         </div>
 
         <div class="form-group">
             <label for="fKategori">Kategori</label>
-            <select id="fKategori">
-                <option value="chip / my laps">Chip (My Laps)</option>
-                <option value="sykkel / racer">Sykkel / Racer</option>
-                <option value="hjelm / bekledning">Hjelm / Bekledning</option>
-                <option value="annet">Annet utstyr</option>
+            <select id="fKategori" onchange="toggleSizeHint()">
+                <option value="Klappskøyter">Klappskøyter</option>
+                <option value="Rulleskøyter">Rulleskøyter</option>
+                <option value="MyLaps brikke">MyLaps brikke</option>
+                <option value="Annet utstyr">Annet utstyr</option>
             </select>
+        </div>
+
+        <div class="form-group" id="sizeGroup">
+            <label for="fStorrelse" id="sizeLabel">Størrelse (f.eks. 39, 42, 43.5)</label>
+            <input type="text" id="fStorrelse" placeholder="Skriv inn størrelse">
         </div>
 
         <div class="form-group">
@@ -669,6 +779,8 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const utstyrRef = collection(db, "utstyr");
 
+const gyldigeKategorier = ["Klappskøyter", "Rulleskøyter", "MyLaps brikke", "Annet utstyr"];
+
 let allItems = [];
 let currentFilter = 'alle';
 
@@ -677,14 +789,15 @@ onSnapshot(utstyrRef, (snapshot) => {
     allItems = [];
     snapshot.forEach((docSnap) => {
         const data = docSnap.data();
-        // Støtter både gamle feltnavn og nye feltnavn sømløst
         const lantTil = data.lantTil || "";
         const status = data.status || (lantTil ? "Utlånt" : "Tilgjengelig");
+        const kategori = gyldigeKategorier.includes(data.kategori) ? data.kategori : "Annet utstyr";
 
         allItems.push({
             id: docSnap.id,
             utstyr: data.utstyr || "Uten navn",
-            kategori: data.kategori || "chip / my laps",
+            kategori: kategori,
+            storrelse: data.storrelse || "",
             serienummer: data.serienummer || "-",
             status: status,
             lantTil: lantTil,
@@ -693,7 +806,6 @@ onSnapshot(utstyrRef, (snapshot) => {
         });
     });
 
-    // Sorter alfabetisk på utstyrsnavn
     allItems.sort((a, b) => a.utstyr.localeCompare(b.utstyr, 'no', { numeric: true }));
 
     updateStats();
@@ -701,7 +813,7 @@ onSnapshot(utstyrRef, (snapshot) => {
 }, (error) => {
     console.error("Firebase feil:", error);
     document.getElementById('liste').innerHTML = `
-        <tr><td colspan="9" style="color: #ef4444; text-align:center; padding: 20px;">
+        <tr><td colspan="10" style="color: #ef4444; text-align:center; padding: 20px;">
             Kunne ikke koble til Firebase. Sjekk at Firestore Rules tillater lesing/skriving.
         </td></tr>`;
 });
@@ -732,38 +844,40 @@ window.renderTable = function() {
     const search = document.getElementById('searchInput').value.toLowerCase().trim();
 
     const filtered = allItems.filter(item => {
-        // Filter fra sidemeny
         if (currentFilter === 'Utlånt' && item.status !== 'Utlånt') return false;
         if (currentFilter === 'Tilgjengelig' && item.status !== 'Tilgjengelig') return false;
-        if (currentFilter === 'chip' && !item.kategori.toLowerCase().includes('chip')) return false;
-        if (currentFilter === 'sykkel' && !item.kategori.toLowerCase().includes('sykkel')) return false;
+        if (gyldigeKategorier.includes(currentFilter) && item.kategori !== currentFilter) return false;
 
-        // Søkefelt
         if (search) {
             const match =
                 item.utstyr.toLowerCase().includes(search) ||
                 item.lantTil.toLowerCase().includes(search) ||
                 item.serienummer.toLowerCase().includes(search) ||
-                item.kategori.toLowerCase().includes(search);
+                item.kategori.toLowerCase().includes(search) ||
+                item.storrelse.toLowerCase().includes(search);
             if (!match) return false;
         }
         return true;
     });
 
     if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color: var(--text-secondary); padding: 28px;">Ingen utstyr funnet. Klikk "+ Nytt utstyr" for å legge til.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; color: var(--text-secondary); padding: 28px;">Ingen utstyr funnet. Klikk "+ Nytt utstyr" for å legge til.</td></tr>`;
         return;
     }
 
     tbody.innerHTML = filtered.map((item, idx) => {
         const isLent = item.status === "Utlånt";
         const badgeClass = isLent ? "badge-lent" : "badge-available";
+        const viserStorrelse = (item.kategori === "Klappskøyter" || item.kategori === "Rulleskøyter")
+            ? (item.storrelse || "-")
+            : (item.storrelse || "-");
 
         return `
             <tr>
                 <td style="color: var(--text-secondary);">${idx + 1}</td>
                 <td style="font-weight: 600;">${item.utstyr}</td>
                 <td style="color: var(--text-secondary);">${item.kategori}</td>
+                <td>${viserStorrelse}</td>
                 <td>${item.serienummer || '-'}</td>
                 <td><span class="badge ${badgeClass}">${item.status}</span></td>
                 <td>${item.lantTil || '-'}</td>
@@ -789,23 +903,45 @@ window.renderTable = function() {
     lucide.createIcons();
 };
 
-window.setFilter = function(filter, btnElement) {
+window.setFilter = function(filter, clickedEl) {
     currentFilter = filter;
-    document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
-    btnElement.classList.add('active');
+
+    // Synkroniser aktiv status på både desktop-meny og mobil-meny
+    document.querySelectorAll('#desktopNav .nav-item, #mobileNav .mobile-chip').forEach(el => {
+        el.classList.toggle('active', el.dataset.filter === filter);
+    });
+
+    if (clickedEl && clickedEl.scrollIntoView) {
+        clickedEl.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
 
     const titles = {
         'alle': 'Utstyrsoversikt – Alle',
         'Utlånt': 'Utlånt utstyr',
         'Tilgjengelig': 'Tilgjengelig utstyr',
-        'chip': 'My Laps / Brikker',
-        'sykkel': 'Sykler'
+        'Klappskøyter': 'Klappskøyter',
+        'Rulleskøyter': 'Rulleskøyter',
+        'MyLaps brikke': 'MyLaps brikke',
+        'Annet utstyr': 'Annet utstyr'
     };
     document.getElementById('viewTitle').textContent = titles[filter] || 'Utstyrsoversikt';
     window.renderTable();
 };
 
-// Åpne sidepanel (for nytt utstyr eller redigering)
+window.toggleSizeHint = function() {
+    const kat = document.getElementById('fKategori').value;
+    const label = document.getElementById('sizeLabel');
+    const input = document.getElementById('fStorrelse');
+
+    if (kat === 'Klappskøyter' || kat === 'Rulleskøyter') {
+        label.textContent = `Størrelse (${kat.toLowerCase()})`;
+        input.placeholder = "F.eks. 38, 41, 42.5";
+    } else {
+        label.textContent = "Størrelse (valgfritt)";
+        input.placeholder = "F.eks. M, L eller la stå tom";
+    }
+};
+
 window.openDrawer = function(docId = null) {
     const backdrop = document.getElementById('drawerBackdrop');
     document.getElementById('editDocId').value = docId || "";
@@ -818,16 +954,19 @@ window.openDrawer = function(docId = null) {
         document.getElementById('drawerSub').textContent = `Redigerer: ${item.utstyr}`;
         document.getElementById('fUtstyr').value = item.utstyr;
         document.getElementById('fKategori').value = item.kategori;
+        document.getElementById('fStorrelse').value = item.storrelse;
         document.getElementById('fSerienummer').value = item.serienummer === "-" ? "" : item.serienummer;
         document.getElementById('fStatus').value = item.status;
         document.getElementById('fLantTil').value = item.lantTil;
         document.getElementById('fUtlansdato').value = item.utlansdato;
         document.getElementById('fReturdato').value = item.returdato;
     } else {
+        const defaultKat = gyldigeKategorier.includes(currentFilter) ? currentFilter : "Klappskøyter";
         document.getElementById('drawerTitle').textContent = "Legg til nytt utstyr";
         document.getElementById('drawerSub').textContent = "Registrer nytt utstyr i klubbens oversikt";
         document.getElementById('fUtstyr').value = "";
-        document.getElementById('fKategori').value = "chip / my laps";
+        document.getElementById('fKategori').value = defaultKat;
+        document.getElementById('fStorrelse').value = "";
         document.getElementById('fSerienummer').value = "";
         document.getElementById('fStatus').value = "Tilgjengelig";
         document.getElementById('fLantTil').value = "";
@@ -835,6 +974,7 @@ window.openDrawer = function(docId = null) {
         document.getElementById('fReturdato').value = "";
     }
 
+    window.toggleSizeHint();
     backdrop.classList.add('open');
 };
 
@@ -860,7 +1000,6 @@ window.toggleLoanFields = function() {
     }
 };
 
-// Lagre til Firebase (oppdater eller opprett ny)
 window.saveItem = async function() {
     const docId = document.getElementById('editDocId').value;
     const utstyr = document.getElementById('fUtstyr').value.trim();
@@ -873,6 +1012,7 @@ window.saveItem = async function() {
     const payload = {
         utstyr: utstyr,
         kategori: document.getElementById('fKategori').value,
+        storrelse: document.getElementById('fStorrelse').value.trim(),
         serienummer: document.getElementById('fSerienummer').value.trim() || "-",
         status: document.getElementById('fStatus').value,
         lantTil: document.getElementById('fLantTil').value.trim(),
@@ -893,7 +1033,6 @@ window.saveItem = async function() {
     }
 };
 
-// Hurtigknapp for å låne ut / levere tilbake
 window.quickToggleLoan = async function(docId) {
     const item = allItems.find(i => i.id === docId);
     if (!item) return;
@@ -922,7 +1061,6 @@ window.quickToggleLoan = async function(docId) {
     }
 };
 
-// Slett utstyr
 window.deleteItem = async function(docId, name) {
     if (confirm(`Er du sikker på at du vil slette "${name}" helt fra listen?`)) {
         try {
@@ -934,12 +1072,12 @@ window.deleteItem = async function(docId, name) {
     }
 };
 
-// Eksporter til CSV (Excel)
 window.exportCSV = function() {
-    const headers = ["Utstyr", "Kategori", "Serienummer", "Status", "Lånt til", "Utlånsdato", "Returdato"];
+    const headers = ["Utstyr", "Kategori", "Størrelse", "Serienummer", "Status", "Lånt til", "Utlånsdato", "Returdato"];
     const rows = allItems.map(i => [
         `"${i.utstyr}"`,
         `"${i.kategori}"`,
+        `"${i.storrelse}"`,
         `"${i.serienummer}"`,
         `"${i.status}"`,
         `"${i.lantTil}"`,
@@ -960,7 +1098,6 @@ window.exportCSV = function() {
     document.body.removeChild(link);
 };
 
-// Initialiser ikoner ved oppstart
 lucide.createIcons();
 </script>
 
