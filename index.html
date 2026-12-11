@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arendal SK Utstyr</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+}
+
+h1 {
+    color: #005baa;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0 15px 0;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+button {
+    background: #005baa;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+button:hover {
+    background: #004482;
+}
+
+.slett-btn {
+    background: #d9534f;
+    padding: 5px 10px;
+    font-size: 12px;
+}
+
+.slett-btn:hover {
+    background: #c9302c;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background: #f2f2f2;
+}
+</style>
+
+</head>
+<body>
+
+<h1>Arendal SK Utstyr</h1>
+
+<label for="navn">Utstyr</label>
+<input id="navn" placeholder="F.eks. Sykkel 12">
+
+<label for="eier">Lånt til</label>
+<input id="eier" placeholder="Navn">
+
+<button onclick="lagre()">
+Lagre
+</button>
+
+<table>
+<thead>
+<tr>
+<th>Utstyr</th>
+<th>Lånt til</th>
+<th>Dato</th>
+<th>Handling</th>
+</tr>
+</thead>
+<tbody id="liste">
+</tbody>
+</table>
+
+<script>
+// Hent lagrede data fra nettleseren når siden lastes
+let utlaan = JSON.parse(localStorage.getItem('arendalSK_utstyr')) || [];
+
+function visListe() {
+    const liste = document.getElementById('liste');
+    liste.innerHTML = '';
+
+    utlaan.forEach((item, index) => {
+        const rad = `
+            <tr>
+                <td>${item.utstyr}</td>
+                <td>${item.eier}</td>
+                <td>${item.dato}</td>
+                <td><button class="slett-btn" onclick="slett(${index})">Levert</button></td>
+            </tr>
+        `;
+        liste.innerHTML += rad;
+    });
+}
+
+function lagre() {
+    const navnInput = document.getElementById('navn');
+    const eierInput = document.getElementById('eier');
+
+    const utstyr = navnInput.value.trim();
+    const eier = eierInput.value.trim();
+
+    // Sjekk at begge feltene er fylt ut
+    if (!utstyr || !eier) {
+        alert("Vennligst fyll ut både utstyr og hvem som låner det.");
+        return;
+    }
+
+    // Legg til i listen med dagens dato
+    const dato = new Date().toLocaleDateString('no-NO');
+    utlaan.push({ utstyr, eier, dato });
+
+    // Lagre til localStorage og oppdater visningen
+    localStorage.setItem('arendalSK_utstyr', JSON.stringify(utlaan));
+    visListe();
+
+    // Tøm input-feltene
+    navnInput.value = '';
+    eierInput.value = '';
+}
+
+function slett(index) {
+    utlaan.splice(index, 1);
+    localStorage.setItem('arendalSK_utstyr', JSON.stringify(utlaan));
+    visListe();
+}
+
+// Kjør visListe() med en gang siden åpnes
+visListe();
+</script>
+
+</body>
+</html>
