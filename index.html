@@ -984,12 +984,9 @@ function isStandaloneMode() {
     return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
 }
 
-function isIosSafari() {
+function isIosDevice() {
     const ua = window.navigator.userAgent.toLowerCase();
-    const isIos = /iphone|ipad|ipod/.test(ua);
-    const isWebkit = /webkit/.test(ua);
-    const isCriOSOrFxiOS = /crios|fxios|edgios/.test(ua);
-    return isIos && isWebkit && !isCriOSOrFxiOS;
+    return /iphone|ipad|ipod/.test(ua);
 }
 
 function showInstallBanner(iosMode = false) {
@@ -999,7 +996,7 @@ function showInstallBanner(iosMode = false) {
     const btn = document.getElementById("installConfirmBtn");
 
     if (iosMode) {
-        desc.textContent = "Trykk Del-ikonet i Safari og velg «Legg på Hjem-skjerm».";
+        desc.textContent = "Åpne i Safari, trykk Del (□↑) og velg «Legg på Hjem-skjerm».";
         btn.style.display = "none";
     } else {
         desc.textContent = "Legg appen til på hjemskjermen for rask tilgang.";
@@ -1036,8 +1033,8 @@ window.dismissInstallBanner = function() {
 
 // Vis iOS-veiledning på mobil etter kort tid hvis ikke allerede installert
 window.addEventListener("load", () => {
-    if (isIosSafari() && !isStandaloneMode()) {
-        setTimeout(() => showInstallBanner(true), 1200);
+    if (isIosDevice() && !isStandaloneMode()) {
+        setTimeout(() => showInstallBanner(true), 800);
     }
 });
 
