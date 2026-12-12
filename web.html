@@ -70,9 +70,10 @@
             letter-spacing: -0.02em;
         }
 
-        .brand svg {
-            width: 38px;
-            height: auto;
+        .brand img {
+            height: 40px;
+            width: auto;
+            object-fit: contain;
         }
 
         .nav-links {
@@ -218,7 +219,7 @@
             padding: 0 24px;
         }
 
-        /*Hurtig-kort (inspirert av toppkortene i utstyrsappen)*/
+        /* Hurtig-kort (inspirert av toppkortene i utstyrsappen) */
         .quick-stats {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -441,7 +442,7 @@
         /* --- RESPONSIVITET --- */
         @media (max-width: 960px) {
             .nav-links {
-                display: none; /* Kan utvides med hamburgermeny på mobil */
+                display: none;
             }
             .quick-stats {
                 grid-template-columns: 1fr;
@@ -463,10 +464,6 @@
         <div class="nav-container">
             <a href="web.html" class="brand">
                 <img src="ASK_gold_triangel_uten_bakgrunn.png" alt="Arendal Skøiteklub logo">
-                    <polygon points="60,5 115,100 5,100" fill="none" stroke="#c59b27" stroke-width="5"/>
-                    <polygon points="60,42 98,94 22,94" fill="#c59b27"/>
-                    <text x="60" y="84" font-family="Inter, sans-serif" font-weight="800" font-size="21" fill="#0f1111" text-anchor="middle" letter-spacing="1">A·S·K</text>
-                </svg>
                 <span>Arendal Skøiteklub</span>
             </a>
 
@@ -508,7 +505,7 @@
     <!-- HOVEDINNHOLD -->
     <main class="container">
 
-        <!-- 3 NØKKELKORT (Samme stil som toppkortene i utstyrsoversikten) -->
+        <!-- 3 NØKKELKORT -->
         <div class="quick-stats">
             <div class="stat-card">
                 <div class="stat-label">Neste klubbløp</div>
@@ -585,7 +582,7 @@
                         <span>Mars 2026</span>
                     </div>
                     <h3>Rekordløpet – rapport fra veterangruppa v/Gaute</h3>
-                    <p>I helga var det Rekordløp og Norgescup-avslutning i Stavanger. Arendal Skøiteklub stilte med ca. 30 løpere i alderen fra Rekrutt til M75.</p>
+                    <p>I helga var det Rekordløp og Norgescup-avslutning i Stavanger. Arendal Skøiteklub stilte med ca 30 løpere i alderen fra Rekrutt til M75.</p>
                     <a href="#" class="read-more">Les hele saken →</a>
                 </div>
             </article>
