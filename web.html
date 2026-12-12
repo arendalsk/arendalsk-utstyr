@@ -4,15 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Arendal Skøiteklub</title>
-    <!-- Henter inn moderne fonter som ligner på originalen -->
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Samme rene, moderne font-stil som moderne web-apper -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-dark: #2b2b2b;
-            --gold: #a38320;
-            --gold-hover: #8a6d18;
-            --text-dark: #222222;
-            --border-light: #dddddd;
+            --bg-main: #0f1111;          /* Dyp mørk bakgrunn som i utstyrssystemet */
+            --bg-surface: #181a1b;       /* Kort og flater */
+            --bg-surface-hover: #202325;
+            --border-subtle: #2a2d2f;    /* Diskrete kantlinjer */
+            --gold-accent: #e5b869;      /* Varm gull/sandfarge fra knappene i utstyrsappen */
+            --gold-text-dark: #141414;
+            --gold-logo: #c59b27;
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --badge-green-bg: rgba(16, 185, 129, 0.15);
+            --badge-green-text: #34d399;
         }
 
         * {
@@ -22,408 +30,589 @@
         }
 
         body {
-            font-family: 'Open Sans', sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--text-dark);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
             line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* --- HEADER & LOGO --- */
-        header {
-            background-color: var(--bg-dark);
-            padding: 25px 20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+        /* --- MODERN STICKY NAVBAR --- */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(15, 17, 17, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 0 24px;
         }
 
-        .logo-container {
+        .nav-container {
+            max-width: 1240px;
+            margin: 0 auto;
+            height: 72px;
             display: flex;
             align-items: center;
-            gap: 15px;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
             text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 700;
+            font-size: 1.15rem;
+            letter-spacing: -0.02em;
         }
 
-        .logo-triangle {
-            width: 90px;
+        .brand svg {
+            width: 38px;
             height: auto;
         }
 
-        .logo-text {
-            font-family: 'Oswald', sans-serif;
-            font-size: clamp(2rem, 5vw, 3.8rem);
-            color: var(--gold);
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            line-height: 1;
-        }
-
-        /* --- NAVIGASJON --- */
-        nav {
-            background-color: var(--gold);
+        .nav-links {
             display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            padding: 0 10px;
-        }
-
-        nav ul {
-            list-style: none;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
             align-items: center;
+            gap: 6px;
+            list-style: none;
         }
 
-        nav ul li {
-            position: relative;
-        }
-
-        nav ul li a {
-            display: block;
-            padding: 14px 18px;
+        .nav-links a {
             text-decoration: none;
-            color: #1a1a1a;
-            font-weight: 700;
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            transition: background 0.2s, color 0.2s;
-        }
-
-        nav ul li a:hover {
-            background-color: rgba(0, 0, 0, 0.1);
-        }
-
-        /* Aktiv fane (NYHETER) */
-        nav ul li a.active {
-            background-color: var(--bg-dark);
-            color: #ffffff;
-            border-radius: 4px 4px 0 0;
-            margin-top: 4px;
-            padding-top: 10px;
-        }
-
-        /* Enkel dropdown-indikator */
-        .has-dropdown::after {
-            content: " ⌄";
+            color: var(--text-secondary);
             font-size: 0.9rem;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
         }
 
-        /* --- HERO-BILDE & CTA --- */
+        .nav-links a:hover {
+            color: var(--text-primary);
+            background-color: var(--bg-surface-hover);
+        }
+
+        /* Aktiv fane i stil med sidemenyen i utstyrsappen */
+        .nav-links a.active {
+            background-color: var(--gold-accent);
+            color: var(--gold-text-dark);
+            font-weight: 600;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-outline {
+            text-decoration: none;
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+            background-color: var(--bg-surface);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .btn-outline:hover {
+            border-color: #4b5563;
+            background-color: var(--bg-surface-hover);
+        }
+
+        .btn-primary {
+            text-decoration: none;
+            background-color: var(--gold-accent);
+            color: var(--gold-text-dark);
+            padding: 9px 18px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: transform 0.15s, filter 0.2s;
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.08);
+            transform: translateY(-1px);
+        }
+
+        /* --- HERO-SEKSJON --- */
         .hero {
             position: relative;
-            width: 100%;
-            height: 520px;
-            /* Bytt ut URL-en under med eget bilde i mappen din, f.eks. 'images/hero.jpg' */
-            background-image: linear-gradient(rgba(0,0,0,0.15), rgba(0,0,0,0.15)), 
+            max-width: 1240px;
+            margin: 24px auto 0 auto;
+            padding: 0 24px;
+        }
+
+        .hero-card {
+            position: relative;
+            height: 460px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-subtle);
+            background-image: linear-gradient(to right, rgba(15, 17, 17, 0.92) 0%, rgba(15, 17, 17, 0.65) 45%, rgba(15, 17, 17, 0.2) 100%),
                               url('https://images.unsplash.com/photo-1551698618-1dfe5d97d256?auto=format&fit=crop&w=1600&q=80');
             background-size: cover;
             background-position: center;
-        }
-
-        .btn-bli-medlem {
-            position: absolute;
-            top: 30px;
-            left: 6%;
-            background-color: rgba(43, 43, 43, 0.88);
-            color: var(--gold);
-            border: 2px solid var(--gold);
-            padding: 10px 26px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1.05rem;
-            transition: all 0.25s ease;
-        }
-
-        .btn-bli-medlem:hover {
-            background-color: var(--gold);
-            color: var(--bg-dark);
-        }
-
-        /* --- HOVEDINNHOLD & SIDEBAR WRAPPER --- */
-        .page-wrapper {
-            max-width: 1180px;
-            margin: -50px auto 60px auto; /* Overlapper hero-bildet slik som på originalen */
-            padding: 0 20px;
             display: flex;
-            gap: 25px;
-            position: relative;
-            z-index: 10;
+            align-items: center;
+            padding: 48px;
         }
 
-        /* Hvit boks for nyheter */
-        .main-content {
-            background-color: #ffffff;
-            flex: 1;
-            padding: 35px 40px 50px 40px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        .hero-content {
+            max-width: 560px;
         }
 
-        .section-title {
-            text-align: center;
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--badge-green-bg);
+            color: var(--badge-green-text);
+            border: 1px solid rgba(52, 211, 153, 0.25);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            background-color: var(--badge-green-text);
+            border-radius: 50%;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+            margin-bottom: 16px;
+        }
+
+        .hero p {
+            color: #d1d5db;
+            font-size: 1.05rem;
+            margin-bottom: 28px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* --- HOVEDCONTAINER --- */
+        .container {
+            max-width: 1240px;
+            margin: 48px auto;
+            padding: 0 24px;
+        }
+
+        /*Hurtig-kort (inspirert av toppkortene i utstyrsappen)*/
+        .quick-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 56px;
+        }
+
+        .stat-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 20px 24px;
+            transition: border-color 0.2s;
+        }
+
+        .stat-card:hover {
+            border-color: #3f4448;
+        }
+
+        .stat-label {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .stat-value {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .stat-sub {
+            font-size: 0.82rem;
+            color: var(--gold-accent);
+            margin-top: 4px;
+        }
+
+        /* --- NYHETER --- */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 24px;
+        }
+
+        .section-header h2 {
             font-size: 1.6rem;
-            font-weight: 400;
-            margin-bottom: 30px;
-            color: #222;
+            font-weight: 700;
+            letter-spacing: -0.02em;
         }
 
-        /* Nyhetsrutenett (2 kolonner) */
+        .section-header a {
+            color: var(--gold-accent);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
         .news-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 25px;
+            gap: 24px;
         }
 
         .news-card {
-            border: 1px solid var(--border-light);
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            overflow: hidden;
             display: flex;
             flex-direction: column;
-            background: #fff;
+            transition: transform 0.2s ease, border-color 0.2s ease;
         }
 
-        .news-card img {
+        .news-card:hover {
+            transform: translateY(-3px);
+            border-color: #42474c;
+        }
+
+        .news-card-img {
             width: 100%;
             height: 240px;
             object-fit: cover;
-            border-bottom: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-subtle);
         }
 
-        .news-card-body {
-            padding: 20px;
+        .news-card-content {
+            padding: 24px;
             display: flex;
             flex-direction: column;
             flex: 1;
         }
 
-        .news-card h3 {
-            font-size: 1.35rem;
-            font-weight: 400;
+        .news-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
             margin-bottom: 10px;
-            color: #111;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .tag {
+            background-color: rgba(229, 184, 105, 0.12);
+            color: var(--gold-accent);
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.75rem;
+        }
+
+        .news-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
         }
 
         .news-card p {
+            color: var(--text-secondary);
             font-size: 0.92rem;
-            color: #444;
             margin-bottom: 20px;
             flex: 1;
         }
 
-        .btn-les-mer {
-            align-self: flex-start;
-            background-color: #f4f4f4;
-            border: 1px solid #cccccc;
-            color: #333;
-            padding: 7px 16px;
-            border-radius: 4px;
+        .read-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--gold-accent);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        .read-more:hover {
+            text-decoration: underline;
+        }
+
+        /* --- STØTTESPILLERE & SOSIALE MEDIER (Moderne bunn-boks) --- */
+        .community-strip {
+            margin-top: 64px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 28px 32px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .community-info h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .community-info p {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+
+        .community-badges {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .pill-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 10px;
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
             text-decoration: none;
             font-size: 0.85rem;
-            transition: background 0.2s;
+            font-weight: 600;
+            transition: border-color 0.2s, background-color 0.2s;
         }
 
-        .btn-les-mer:hover {
-            background-color: #e4e4e4;
+        .pill-link:hover {
+            border-color: var(--gold-accent);
+            background-color: var(--bg-surface-hover);
         }
 
-        /* --- HØYRE SIDEBAR (Sponsorer & SoMe) --- */
-        .sidebar {
-            width: 150px;
-            padding-top: 65px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 20px;
+        .pill-solidaritet {
+            border-left: 3px solid #ef4444;
         }
 
-        .sidebar-badge {
-            width: 120px;
-            background: #fff;
-            border-radius: 8px;
-            padding: 8px;
-            text-align: center;
-            text-decoration: none;
-            color: #003366;
-            font-weight: 700;
-            font-size: 0.75rem;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-        }
-
-        .social-circle {
-            width: 85px;
-            height: 85px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-weight: bold;
-            text-decoration: none;
-            font-size: 2.2rem;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-        }
-
-        .fb-bg { background-color: #1877f2; }
-        .ig-bg { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
-
-        .grasrot-box {
-            width: 125px;
-            background-color: #006699;
-            color: white;
-            padding: 10px 6px;
-            text-align: center;
-            font-size: 0.72rem;
-            font-weight: 700;
-            text-decoration: none;
-            border: 2px solid #3399cc;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        .pill-grasrot {
+            border-left: 3px solid #38bdf8;
         }
 
         /* --- FOOTER --- */
         footer {
-            text-align: center;
-            color: #999;
-            padding: 25px;
+            border-top: 1px solid var(--border-subtle);
+            padding: 32px 24px;
+            margin-top: 64px;
+            color: var(--text-secondary);
             font-size: 0.85rem;
-            border-top: 1px solid #3d3d3d;
         }
 
-        /* --- RESPONSIVITET (Mobil & Nettbrett) --- */
-        @media (max-width: 900px) {
-            .page-wrapper {
-                flex-direction: column;
-                margin-top: -30px;
-            }
-            .sidebar {
-                width: 100%;
-                flex-direction: row;
-                flex-wrap: wrap;
-                justify-content: center;
-                padding-top: 10px;
-            }
+        .footer-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
         }
 
-        @media (max-width: 650px) {
+        /* --- RESPONSIVITET --- */
+        @media (max-width: 960px) {
+            .nav-links {
+                display: none; /* Kan utvides med hamburgermeny på mobil */
+            }
+            .quick-stats {
+                grid-template-columns: 1fr;
+            }
             .news-grid {
                 grid-template-columns: 1fr;
             }
-            .main-content {
-                padding: 25px 20px;
-            }
-            .hero {
-                height: 360px;
+            .hero-card {
+                height: auto;
+                padding: 36px 24px;
             }
         }
     </style>
 </head>
 <body>
 
-    <!-- TOPPHEADER MED SVG-LOGO -->
-    <header>
-        <a href="index.html" class="logo-container">
-            <!-- Vektorbasert A.S.K-trekant slik at den alltid er skarp -->
-            <svg class="logo-triangle" viewBox="0 0 120 105" xmlns="http://www.w3.org/2000/svg">
-                <polygon points="60,5 115,100 5,100" fill="none" stroke="#a38320" stroke-width="4"/>
-                <polygon points="60,42 98,94 22,94" fill="#a38320"/>
-                <text x="60" y="84" font-family="Oswald, sans-serif" font-weight="bold" font-size="22" fill="#2b2b2b" text-anchor="middle" letter-spacing="2">A·S·K</text>
-            </svg>
-            <span class="logo-text">Arendal Skøiteklub</span>
-        </a>
-    </header>
+    <!-- TOPPMENY -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="web.html" class="brand">
+                <svg viewBox="0 0 120 105" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="60,5 115,100 5,100" fill="none" stroke="#c59b27" stroke-width="5"/>
+                    <polygon points="60,42 98,94 22,94" fill="#c59b27"/>
+                    <text x="60" y="84" font-family="Inter, sans-serif" font-weight="800" font-size="21" fill="#0f1111" text-anchor="middle" letter-spacing="1">A·S·K</text>
+                </svg>
+                <span>Arendal Skøiteklub</span>
+            </a>
 
-    <!-- HOVEDMENY -->
-    <nav>
-        <ul>
-            <li><a href="#" class="active">Nyheter</a></li>
-            <li><a href="#om" class="has-dropdown">Om klubben</a></li>
-            <li><a href="#trening">Treningsgrupper</a></li>
-            <li><a href="#bilder">Bilder</a></li>
-            <li><a href="#klubblop">Klubbløp</a></li>
-            <li><a href="#resultater" class="has-dropdown">Resultater</a></li>
-            <li><a href="#kontakt">Kontakt oss</a></li>
-        </ul>
-    </nav>
+            <ul class="nav-links">
+                <li><a href="#" class="active">Nyheter</a></li>
+                <li><a href="#om">Om klubben</a></li>
+                <li><a href="#trening">Treningsgrupper</a></li>
+                <li><a href="#bilder">Bilder</a></li>
+                <li><a href="#klubblop">Klubbløp</a></li>
+                <li><a href="#resultater">Resultater</a></li>
+                <li><a href="#kontakt">Kontakt</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="#utstyr" class="btn-outline">Utstyr</a>
+                <a href="#bli-medlem" class="btn-primary">Bli Medlem</a>
+            </div>
+        </div>
+    </header>
 
     <!-- HERO-SEKSJON -->
     <section class="hero">
-        <a href="#bli-medlem" class="btn-bli-medlem">Bli Medlem</a>
+        <div class="hero-card">
+            <div class="hero-content">
+                <div class="status-pill">
+                    <span class="status-dot"></span>
+                    Sesongen 2026/2027 er i gang på Myra
+                </div>
+                <h1>Fart, isglede og fellesskap i Arendal</h1>
+                <p>Fra rekrutt og skøyteskole til aktive løpere og veteraner. Bli med oss på isen denne vinteren!</p>
+                <div class="hero-buttons">
+                    <a href="#bli-medlem" class="btn-primary">Meld deg inn i dag</a>
+                    <a href="#trening" class="btn-outline">Se treningstider</a>
+                </div>
+            </div>
+        </div>
     </section>
 
-    <!-- NYHETER OG SIDEBAR -->
-    <div class="page-wrapper">
-        
-        <main class="main-content">
-            <h1 class="section-title">Siste nytt</h1>
+    <!-- HOVEDINNHOLD -->
+    <main class="container">
 
-            <div class="news-grid">
-                <!-- Artikkel 1 -->
-                <article class="news-card">
-                    <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=800&q=80" alt="Klubbløp">
-                    <div class="news-card-body">
-                        <h3>Klubbløp 03.12.2026</h3>
-                        <p>Ikveld gikk sesongens andre klubbløp av stabelen. Etter...</p>
-                        <a href="#" class="btn-les-mer">Les mer</a>
-                    </div>
-                </article>
-
-                <!-- Artikkel 2 -->
-                <article class="news-card">
-                    <img src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=800&q=80" alt="Fellestrening på Myra">
-                    <div class="news-card-body">
-                        <h3>Da er vi igang!</h3>
-                        <p>Da er vi i gang med fellestrening for alle grupper på Myra...</p>
-                        <a href="#" class="btn-les-mer">Les mer</a>
-                    </div>
-                </article>
-
-                <!-- Artikkel 3 -->
-                <article class="news-card">
-                    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80" alt="Klubbkolleksjon">
-                    <div class="news-card-body">
-                        <h3>Ny klubbkolleksjon tilgjengelig</h3>
-                        <p>Nå kan alle medlemmer bestille årets treningstøy med A.S.K-logo...</p>
-                        <a href="#" class="btn-les-mer">Les mer</a>
-                    </div>
-                </article>
-
-                <!-- Artikkel 4 -->
-                <article class="news-card">
-                    <img src="https://images.unsplash.com/photo-1515703407324-5f753afd8be8?auto=format&fit=crop&w=800&q=80" alt="Rekordløpet i Stavanger">
-                    <div class="news-card-body">
-                        <h3>Rekordløpet - rapport fra veterangruppa v/Gaute</h3>
-                        <p>I helga var det Rekordløp og Norgescup avslutning i Stavanger. Arendal Skøiteklub stilte med ca 30 løpere der borte. Det var løpere i alder fra Rekrutt til M75...</p>
-                        <a href="#" class="btn-les-mer">Les mer</a>
-                    </div>
-                </article>
+        <!-- 3 NØKKELKORT (Samme stil som toppkortene i utstyrsoversikten) -->
+        <div class="quick-stats">
+            <div class="stat-card">
+                <div class="stat-label">Neste klubbløp</div>
+                <div class="stat-value">Torsdag kl. 18:00</div>
+                <div class="stat-sub">Myra Kunstisbane · Påmelding ved oppmøte</div>
             </div>
-        </main>
+            <div class="stat-card">
+                <div class="stat-label">Fellestrening</div>
+                <div class="stat-value">Man &amp; Ons 17:30</div>
+                <div class="stat-sub">Alle treningsgrupper (Rekrutt – Veteran)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Utlånsutstyr</div>
+                <div class="stat-value">Klappskøyter &amp; brikker</div>
+                <div class="stat-sub">Mulighet for lån av skøyter for nye løpere</div>
+            </div>
+        </div>
 
-        <!-- HØYRE SIDEBAR -->
-        <aside class="sidebar">
-            <a href="#" class="sidebar-badge" style="border: 2px solid #d32f2f;">
-                SOLIDARITETS<br><span style="font-size: 1.1rem; color: #d32f2f;">FONDET</span><br>ARENDAL SKØITEKLUB
-            </a>
+        <!-- NYHETER -->
+        <div class="section-header">
+            <h2>Siste nytt</h2>
+            <a href="#arkiv">Se alle nyheter →</a>
+        </div>
 
-            <a href="https://facebook.com" target="_blank" class="social-circle fb-bg" aria-label="Facebook">f</a>
+        <div class="news-grid">
+            <!-- Artikkel 1 -->
+            <article class="news-card">
+                <img class="news-card-img" src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=800&q=80" alt="Klubbløp">
+                <div class="news-card-content">
+                    <div class="news-meta">
+                        <span class="tag">Klubbløp</span>
+                        <span>03. desember 2026</span>
+                    </div>
+                    <h3>Klubbløp 03.12.2026</h3>
+                    <p>Ikveld gikk sesongens andre klubbløp av stabelen på Myra med flott innsats og mange nye personlige rekorder fra både små og store løpere.</p>
+                    <a href="#" class="read-more">Les hele saken →</a>
+                </div>
+            </article>
 
-            <a href="https://instagram.com" target="_blank" class="social-circle ig-bg" aria-label="Instagram">
-                <!-- Enkelt kamera-ikon i SVG -->
-                <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
-                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                </svg>
-            </a>
+            <!-- Artikkel 2 -->
+            <article class="news-card">
+                <img class="news-card-img" src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=800&q=80" alt="Fellestrening">
+                <div class="news-card-content">
+                    <div class="news-meta">
+                        <span class="tag">Trening</span>
+                        <span>November 2026</span>
+                    </div>
+                    <h3>Da er vi igang!</h3>
+                    <p>Da er vi i gang med fellestrening for alle grupper på Myra. Nye og gamle medlemmer er hjertelig velkomne til å ta turen innom isen.</p>
+                    <a href="#" class="read-more">Les hele saken →</a>
+                </div>
+            </article>
 
-            <a href="https://www.norsk-tipping.no/grasrotandelen" target="_blank" class="grasrot-box">
-                GRASROT<br>ANDELEN<br><span style="font-weight:400; font-size:0.6rem;">NORSK TIPPING</span>
-            </a>
-        </aside>
+            <!-- Artikkel 3 -->
+            <article class="news-card">
+                <img class="news-card-img" src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80" alt="Klubbkolleksjon">
+                <div class="news-card-content">
+                    <div class="news-meta">
+                        <span class="tag">Klubbinfo</span>
+                        <span>November 2026</span>
+                    </div>
+                    <h3>Ny klubbkolleksjon tilgjengelig</h3>
+                    <p>Nå kan alle medlemmer bestille årets treningstøy og overtrekksjakker med A.S.K-logo. Se størrelsesguide og bestillingsfrist her.</p>
+                    <a href="#" class="read-more">Les hele saken →</a>
+                </div>
+            </article>
 
-    </div>
+            <!-- Artikkel 4 -->
+            <article class="news-card">
+                <img class="news-card-img" src="https://images.unsplash.com/photo-1515703407324-5f753afd8be8?auto=format&fit=crop&w=800&q=80" alt="Rekordløpet">
+                <div class="news-card-content">
+                    <div class="news-meta">
+                        <span class="tag">Løpsrapport</span>
+                        <span>Mars 2026</span>
+                    </div>
+                    <h3>Rekordløpet – rapport fra veterangruppa v/Gaute</h3>
+                    <p>I helga var det Rekordløp og Norgescup-avslutning i Stavanger. Arendal Skøiteklub stilte med ca. 30 løpere i alderen fra Rekrutt til M75.</p>
+                    <a href="#" class="read-more">Les hele saken →</a>
+                </div>
+            </article>
+        </div>
 
+        <!-- STØTTESPILLERE & SOSIALE MEDIER -->
+        <section class="community-strip">
+            <div class="community-info">
+                <h3>Støtt og følg Arendal Skøiteklub</h3>
+                <p>Bidra via Grasrotandelen eller følg oss for oppdateringer fra isen.</p>
+            </div>
+            <div class="community-badges">
+                <a href="#" class="pill-link pill-solidaritet">Solidaritetsfondet ASK</a>
+                <a href="https://www.norsk-tipping.no/grasrotandelen" target="_blank" class="pill-link pill-grasrot">Grasrotandelen</a>
+                <a href="https://facebook.com" target="_blank" class="pill-link">Facebook</a>
+                <a href="https://instagram.com" target="_blank" class="pill-link">Instagram</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
     <footer>
-        &copy; 2026 Arendal Skøiteklub
+        <div class="footer-inner">
+            <span>&copy; 2026 Arendal Skøiteklub · Myra Kunstisbane</span>
+            <span>Kontakt: post@arendal-sk.no</span>
+        </div>
     </footer>
 
 </body>
