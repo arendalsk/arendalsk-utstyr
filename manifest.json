@@ -1,22 +1,22 @@
 {
+  "id": "/",
   "name": "Arendal SK Utstyr",
   "short_name": "ASK Utstyr",
-  "description": "Utstyrsoversikt og utlån for Arendal SK",
-  "start_url": "/arendalsk-utstyr/",
-  "scope": "/arendalsk-utstyr/",
+  "description": "Utstyrsoversikt for Arendal Skøiteklub",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#121212",
   "theme_color": "#181818",
-  "orientation": "any",
   "icons": [
     {
-      "src": "ASK_gold_triangel_uten_bakgrunn.png",
+      "src": "/ASK_gold_triangel_uten_bakgrunn.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "ASK_gold_triangel_uten_bakgrunn.png",
+      "src": "/ASK_gold_triangel_uten_bakgrunn.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
