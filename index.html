@@ -864,6 +864,37 @@ function cell(row, value) {
     return td;
 }
 
+/* FILTRERING */
+
+function getFilteredItems() {
+    const search = $("searchInput")
+        .value.toLocaleLowerCase("no")
+        .trim();
+
+    return allItems.filter(item => {
+        const filterMatches =
+            currentFilter === "alle" ||
+            item.status === currentFilter ||
+            item.kategori === currentFilter;
+
+        if (!filterMatches) return false;
+
+        if (!search) return true;
+
+        return [
+            item.utstyr,
+            item.kategori,
+            item.storrelse,
+            item.serienummer,
+            item.lantTil
+        ].some(value =>
+            String(value)
+                .toLocaleLowerCase("no")
+                .includes(search)
+        );
+    });
+}
+
 /* NAVIGASJON */
 
 function renderNav() {
@@ -912,6 +943,7 @@ function setFilter(value, clicked) {
 
     setText("viewTitle", titles[value] || value);
 
+    updateStats();
     renderTable();
 
     if (clicked && clicked.closest("#mobileNav")) {
@@ -926,9 +958,10 @@ function setFilter(value, clicked) {
 /* STATISTIKK */
 
 function updateStats() {
-    const total = allItems.length;
+    const scopedItems = getFilteredItems();
+    const total = scopedItems.length;
 
-    const lent = allItems.filter(
+    const lent = scopedItems.filter(
         item => item.status === "Utlånt"
     ).length;
 
@@ -948,32 +981,7 @@ function renderTable() {
     const tbody = $("liste");
     tbody.replaceChildren();
 
-    const search = $("searchInput")
-        .value.toLocaleLowerCase("no")
-        .trim();
-
-    const items = allItems.filter(item => {
-        const filterMatches =
-            currentFilter === "alle" ||
-            item.status === currentFilter ||
-            item.kategori === currentFilter;
-
-        if (!filterMatches) return false;
-
-        if (!search) return true;
-
-        return [
-            item.utstyr,
-            item.kategori,
-            item.storrelse,
-            item.serienummer,
-            item.lantTil
-        ].some(value =>
-            String(value)
-                .toLocaleLowerCase("no")
-                .includes(search)
-        );
-    });
+    const items = getFilteredItems();
 
     if (items.length === 0) {
         const row = document.createElement("tr");
@@ -1288,7 +1296,7 @@ function exportCSV() {
 
     const lines = [
         headers.map(quote).join(";"),
-        ...allItems.map(item =>
+        ...getFilteredItems().map(item =>
             keys.map(key =>
                 quote(
                     key.endsWith("dato")
@@ -1451,7 +1459,10 @@ $("logoutBtn").addEventListener("click", async () => {
 
 /* KNAPPER */
 
-$("searchInput").addEventListener("input", renderTable);
+$("searchInput").addEventListener("input", () => {
+    updateStats();
+    renderTable();
+});
 
 $("addBtn").addEventListener("click", () => openDrawer());
 
