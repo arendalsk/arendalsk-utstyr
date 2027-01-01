@@ -1,3 +1,771 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#181818">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ASK Utstyr">
+
+<title>Arendal SK Utstyr</title>
+
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/png" href="/ASK_gold_triangel_uten_bakgrunn.png">
+<link rel="apple-touch-icon" href="/ASK_gold_triangel_uten_bakgrunn.png">
+
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+:root {
+    --bg-main: #121212;
+    --bg-sidebar: #181818;
+    --bg-card: #1e1e1e;
+    --bg-input: #282828;
+    --bg-hover: #252525;
+    --border-color: #2f2f2f;
+    --text-primary: #f3f4f6;
+    --text-secondary: #9ca3af;
+    --accent: #e5b887;
+    --accent-dark: #c99b68;
+    --accent-text: #141414;
+    --green-bg: rgba(16,185,129,.15);
+    --green-text: #34d399;
+    --amber-bg: rgba(245,158,11,.15);
+    --amber-text: #fbbf24;
+    --danger: #ef4444;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg-main);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    min-height: 100vh;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.login-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 390px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 28px;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.login-header img {
+    height: 48px;
+}
+
+.login-header h1 {
+    font-size: 20px;
+}
+
+.login-header p {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.login-error {
+    display: none;
+    background: rgba(239,68,68,.15);
+    color: #fca5a5;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 15px;
+}
+
+.login-error.visible {
+    display: block;
+}
+
+#appShell {
+    display: none;
+    min-height: 100vh;
+    flex-direction: column;
+}
+
+#appShell.authenticated {
+    display: flex;
+}
+
+header {
+    background: var(--bg-sidebar);
+    border-bottom: 1px solid var(--border-color);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    white-space: nowrap;
+}
+
+.brand img {
+    height: 36px;
+}
+
+.brand h1 {
+    font-size: 18px;
+}
+
+.search-box {
+    flex: 1;
+    max-width: 420px;
+}
+
+.search-box input,
+.form-group input,
+.form-group select {
+    width: 100%;
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 10px;
+    color: var(--text-primary);
+}
+
+.header-status {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+}
+
+.live-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--green-text);
+    border-radius: 50%;
+    margin-right: 4px;
+}
+
+.layout {
+    display: flex;
+    flex: 1;
+}
+
+aside {
+    width: 230px;
+    background: var(--bg-sidebar);
+    border-right: 1px solid var(--border-color);
+    padding: 20px 12px;
+    flex-shrink: 0;
+}
+
+.nav-item,
+.mobile-chip {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    padding: 11px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-radius: 8px;
+    width: 100%;
+    text-align: left;
+}
+
+.nav-item.active,
+.mobile-chip.active {
+    background: var(--accent);
+    color: var(--accent-text);
+    font-weight: 600;
+}
+
+.mobile-nav {
+    display: none;
+    background: var(--bg-sidebar);
+    padding: 8px;
+    gap: 8px;
+    overflow-x: auto;
+}
+
+.mobile-chip {
+    width: auto;
+    white-space: nowrap;
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    padding: 8px 12px;
+    border-radius: 30px;
+}
+
+main {
+    flex: 1;
+    min-width: 0;
+    padding: 28px 28px 80px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.stat-card span {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 26px;
+    margin-top: 6px;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.toolbar-left,
+.toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.toolbar h2 {
+    font-size: 18px;
+}
+
+.pill {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.pill-green,
+.badge-available {
+    background: var(--green-bg);
+    color: var(--green-text);
+}
+
+.pill-amber,
+.badge-lent {
+    background: var(--amber-bg);
+    color: var(--amber-text);
+}
+
+.btn {
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border-radius: 8px;
+    padding: 9px 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: var(--accent-text);
+    border-color: var(--accent);
+}
+
+.btn-primary:hover {
+    background: var(--accent-dark);
+}
+
+.btn:disabled {
+    opacity: .5;
+}
+
+.table-container {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow-x: auto;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    text-align: left;
+    font-size: 14px;
+}
+
+th {
+    background: #191919;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    font-size: 12px;
+}
+
+td, th {
+    padding: 13px 14px;
+    border-bottom: 1px solid var(--border-color);
+    white-space: nowrap;
+}
+
+tbody tr:hover {
+    background: var(--bg-hover);
+}
+
+.badge {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.actions-cell {
+    display: flex;
+    gap: 5px;
+}
+
+.icon-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    padding: 7px;
+    border-radius: 6px;
+}
+
+.icon-btn:hover {
+    background: var(--bg-input);
+    color: white;
+}
+
+.icon-btn.delete:hover {
+    color: var(--danger);
+}
+
+.drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.65);
+    display: none;
+    justify-content: flex-end;
+    z-index: 50;
+}
+
+.drawer-backdrop.open {
+    display: flex;
+}
+
+.drawer {
+    background: var(--bg-card);
+    border-left: 1px solid var(--border-color);
+    width: 100%;
+    max-width: 410px;
+    height: 100%;
+    overflow-y: auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 20px;
+}
+
+.drawer-header h3 {
+    margin: 0;
+}
+
+.drawer-header p {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.drawer-footer {
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+.drawer-footer .btn {
+    flex: 1;
+}
+
+.install-banner {
+    display: none;
+    position: fixed;
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    background: #222;
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    padding: 12px;
+    z-index: 60;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.65);
+}
+
+.install-banner.show {
+    display: flex;
+}
+
+.install-banner-left,
+.install-banner-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.install-banner-left img {
+    height: 30px;
+}
+
+.install-banner-text strong {
+    display: block;
+    font-size: 14px;
+}
+
+.install-banner-text span {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+@media(max-width:768px) {
+    aside {
+        display: none;
+    }
+
+    .mobile-nav {
+        display: flex;
+    }
+
+    header {
+        flex-wrap: wrap;
+        padding: 12px 14px;
+    }
+
+    .brand h1 {
+        font-size: 16px;
+    }
+
+    .brand img {
+        height: 30px;
+    }
+
+    .user-email {
+        display: none;
+    }
+
+    .search-box {
+        order: 3;
+        max-width: none;
+        flex-basis: 100%;
+    }
+
+    main {
+        padding: 16px 14px 85px;
+    }
+
+    .stats-grid {
+        gap: 8px;
+    }
+
+    .stat-card {
+        padding: 12px;
+    }
+
+    .stat-card strong {
+        font-size: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- INNLOGGING -->
+<div class="login-screen" id="loginScreen">
+    <form class="login-card" id="loginForm">
+        <div class="login-header">
+            <img src="/ASK_gold_triangel_uten_bakgrunn.png" alt="Arendal SK logo">
+            <h1>Arendal SK Utstyr</h1>
+            <p>Logg inn med klubbkonto for å se og administrere utstyr</p>
+        </div>
+
+        <div class="login-error" id="loginError" role="alert"></div>
+
+        <div class="form-group">
+            <label for="loginEmail">E-postadresse</label>
+            <input type="email" id="loginEmail" required autocomplete="email">
+        </div>
+
+        <div class="form-group">
+            <label for="loginPassword">Passord</label>
+            <input type="password" id="loginPassword" required autocomplete="current-password">
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="loginBtn" style="width:100%">
+            <i data-lucide="log-in"></i>
+            Logg inn
+        </button>
+    </form>
+</div>
+
+<!-- HOVEDAPP -->
+<div id="appShell">
+
+<header>
+    <div class="brand">
+        <img src="/ASK_gold_triangel_uten_bakgrunn.png" alt="Arendal SK logo">
+        <h1>Arendal SK Utstyr</h1>
+    </div>
+
+    <div class="search-box">
+        <input
+            id="searchInput"
+            type="search"
+            placeholder="Søk etter utstyr, låntaker, størrelse eller serienummer..."
+        >
+    </div>
+
+    <div class="header-status">
+        <span><span class="live-dot"></span>Tilkoblet</span>
+        <span class="user-email" id="userEmailLabel"></span>
+        <button class="btn" id="logoutBtn">
+            <i data-lucide="log-out"></i>
+            Logg ut
+        </button>
+    </div>
+</header>
+
+<nav class="mobile-nav" id="mobileNav" aria-label="Mobilfilter"></nav>
+
+<div class="layout">
+    <aside id="desktopNav" aria-label="Utstyrsfilter"></aside>
+
+    <main>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span>Totalt utstyr</span>
+                <strong id="statTotal">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>Tilgjengelig</span>
+                <strong id="statAvailable" style="color:var(--green-text)">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>Utlånt nå</span>
+                <strong id="statLent" style="color:var(--amber-text)">0</strong>
+            </div>
+        </div>
+
+        <div class="toolbar">
+            <div class="toolbar-left">
+                <h2 id="viewTitle">Utstyrsoversikt – Alle</h2>
+                <span class="pill pill-green" id="pillAvailable">0 Ledig</span>
+                <span class="pill pill-amber" id="pillLent">0 Utlånt</span>
+            </div>
+
+            <div class="toolbar-actions">
+                <button class="btn btn-primary" id="addBtn">
+                    <i data-lucide="plus"></i>
+                    Nytt utstyr
+                </button>
+
+                <button class="btn" id="exportBtn">
+                    <i data-lucide="download"></i>
+                    Eksporter
+                </button>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Utstyr</th>
+                        <th>Kategori</th>
+                        <th>Størrelse</th>
+                        <th>Serienummer</th>
+                        <th>Status</th>
+                        <th>Lånt til</th>
+                        <th>Utlånsdato</th>
+                        <th>Returdato</th>
+                        <th>Handlinger</th>
+                    </tr>
+                </thead>
+
+                <tbody id="liste">
+                    <tr>
+                        <td colspan="10">Laster utstyr fra Firebase...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+
+<!-- REDIGERING -->
+<div class="drawer-backdrop" id="drawerBackdrop">
+    <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+
+        <div class="drawer-header">
+            <div>
+                <h3 id="drawerTitle">Rediger utstyr</h3>
+                <p id="drawerSub">Oppdater informasjon og lagre i databasen</p>
+            </div>
+
+            <button class="icon-btn" id="closeDrawerBtn" aria-label="Lukk">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <input type="hidden" id="editDocId">
+
+        <div class="form-group">
+            <label for="fUtstyr">Utstyrsnavn *</label>
+            <input id="fUtstyr" type="text">
+        </div>
+
+        <div class="form-group">
+            <label for="fKategori">Kategori</label>
+            <select id="fKategori">
+                <option>Klappskøyter</option>
+                <option>Rulleskøyter</option>
+                <option>MyLaps brikke</option>
+                <option>Annet utstyr</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="fStorrelse" id="sizeLabel">Størrelse</label>
+            <input id="fStorrelse" type="text">
+        </div>
+
+        <div class="form-group">
+            <label for="fSerienummer">Serienummer / Brikke-ID</label>
+            <input id="fSerienummer" type="text">
+        </div>
+
+        <div class="form-group">
+            <label for="fStatus">Status</label>
+            <select id="fStatus">
+                <option>Tilgjengelig</option>
+                <option>Utlånt</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="fLantTil">Lånt til (navn)</label>
+            <input id="fLantTil" type="text">
+        </div>
+
+        <div class="form-group">
+            <label for="fUtlansdato">Utlånsdato</label>
+            <input id="fUtlansdato" type="date">
+        </div>
+
+        <div class="form-group">
+            <label for="fReturdato">Returdato</label>
+            <input id="fReturdato" type="date">
+        </div>
+
+        <div class="drawer-footer">
+            <button class="btn btn-primary" id="saveBtn">Lagre endringer</button>
+            <button class="btn" id="cancelBtn">Avbryt</button>
+        </div>
+    </div>
+</div>
+
+</div>
+
+<!-- INSTALLASJONSBANNER -->
+<div class="install-banner" id="installBanner">
+    <div class="install-banner-left">
+        <img src="/ASK_gold_triangel_uten_bakgrunn.png" alt="ASK">
+
+        <div class="install-banner-text">
+            <strong>Installer Arendal SK Utstyr</strong>
+            <span id="installBannerDesc">
+                Legg appen til på hjemskjermen.
+            </span>
+        </div>
+    </div>
+
+    <div class="install-banner-actions">
+        <button class="btn btn-primary" id="installConfirmBtn">
+            Installer
+        </button>
+
+        <button class="icon-btn" id="dismissInstallBtn" aria-label="Lukk">
+            <i data-lucide="x"></i>
+        </button>
+    </div>
+</div>
+
 <script type="module">
 
 import { initializeApp }
@@ -96,37 +864,6 @@ function cell(row, value) {
     return td;
 }
 
-/* FILTRERING */
-
-function getFilteredItems() {
-    const search = $("searchInput")
-        .value.toLocaleLowerCase("no")
-        .trim();
-
-    return allItems.filter(item => {
-        const filterMatches =
-            currentFilter === "alle" ||
-            item.status === currentFilter ||
-            item.kategori === currentFilter;
-
-        if (!filterMatches) return false;
-
-        if (!search) return true;
-
-        return [
-            item.utstyr,
-            item.kategori,
-            item.storrelse,
-            item.serienummer,
-            item.lantTil
-        ].some(value =>
-            String(value)
-                .toLocaleLowerCase("no")
-                .includes(search)
-        );
-    });
-}
-
 /* NAVIGASJON */
 
 function renderNav() {
@@ -175,7 +912,6 @@ function setFilter(value, clicked) {
 
     setText("viewTitle", titles[value] || value);
 
-    updateStats();
     renderTable();
 
     if (clicked && clicked.closest("#mobileNav")) {
@@ -190,10 +926,9 @@ function setFilter(value, clicked) {
 /* STATISTIKK */
 
 function updateStats() {
-    const scopedItems = getFilteredItems();
-    const total = scopedItems.length;
+    const total = allItems.length;
 
-    const lent = scopedItems.filter(
+    const lent = allItems.filter(
         item => item.status === "Utlånt"
     ).length;
 
@@ -213,7 +948,32 @@ function renderTable() {
     const tbody = $("liste");
     tbody.replaceChildren();
 
-    const items = getFilteredItems();
+    const search = $("searchInput")
+        .value.toLocaleLowerCase("no")
+        .trim();
+
+    const items = allItems.filter(item => {
+        const filterMatches =
+            currentFilter === "alle" ||
+            item.status === currentFilter ||
+            item.kategori === currentFilter;
+
+        if (!filterMatches) return false;
+
+        if (!search) return true;
+
+        return [
+            item.utstyr,
+            item.kategori,
+            item.storrelse,
+            item.serienummer,
+            item.lantTil
+        ].some(value =>
+            String(value)
+                .toLocaleLowerCase("no")
+                .includes(search)
+        );
+    });
 
     if (items.length === 0) {
         const row = document.createElement("tr");
@@ -528,7 +1288,7 @@ function exportCSV() {
 
     const lines = [
         headers.map(quote).join(";"),
-        ...getFilteredItems().map(item =>
+        ...allItems.map(item =>
             keys.map(key =>
                 quote(
                     key.endsWith("dato")
@@ -691,10 +1451,7 @@ $("logoutBtn").addEventListener("click", async () => {
 
 /* KNAPPER */
 
-$("searchInput").addEventListener("input", () => {
-    updateStats();
-    renderTable();
-});
+$("searchInput").addEventListener("input", renderTable);
 
 $("addBtn").addEventListener("click", () => openDrawer());
 
@@ -810,4 +1567,6 @@ renderNav();
 icons();
 
 </script>
-```[cite: 1]
+
+</body>
+</html>
